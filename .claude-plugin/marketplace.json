@@ -1,18 +1,18 @@
 {
-  "name": "orbits",
+  "name": "upscale",
   "owner": {
     "name": "Ahmed Essameldin",
     "url": "https://github.com/ahmedessameldeen"
   },
   "metadata": {
-    "description": "The ORBITS Flow — a gated, metric-anchored working agreement for shipping software with agents",
-    "version": "1.1.0"
+    "description": "The UPSCALE Flow — a gated, metric-anchored working agreement for shipping software with agents",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "orbits-flow",
+      "name": "upscale-flow",
       "source": "./",
-      "description": "Six stages from a measured problem to a verified fix — Overview, Resolve, Break down, Implement, Test, Ship. Each ends at a gate a person opens. Adds the ORBITS skill plus /orbits commands for running the flow, batching gates on autopilot, briefing implementers, clearing permissions, and closing the loop on the number.",
+      "description": "Six stages from a measured problem to a verified fix — Understand, Pick, Split, Code, Accept, Launch. Each ends at a gate a person opens. Adds the UPSCALE skill plus /upscale commands for running the flow, dispatching waves of parallel agents, batching gates on autopilot, briefing implementers, clearing permissions, and closing the loop on the number.",
       "strict": false
     }
   ]

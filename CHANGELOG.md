@@ -1,5 +1,85 @@
 # Changelog
 
+## 2.0.0
+
+Makes the flow usable across teams and raises the review bar for risky work.
+
+### Renamed
+
+- **The flow is now called UPSCALE.** The steps work the same, only the names changed: Overview is
+  Understand, Resolve is Pick, Break down is Split, Implement is Code, Test is Accept, Ship is
+  Launch. The check weeks after release is now called Evaluate. The entries for 1.x below use the
+  new command names and the old step names.
+- Commands start with `/upscale`, and the plugin is `upscale-flow`.
+- Runs are saved in `.upscale/`, personal settings in `~/.upscale/`, and lessons in
+  `docs/upscale-lessons.md`. Nothing moves older files for you: rename them if you have any.
+
+### Added
+
+- **Three tracks** — Quick, Standard, and Deep; the person confirms the proposal and raised tracks are re-gated.
+- **Readiness check** — ticket completeness table and `/upscale-ready`, with approved question drafts and a NOT READY stop.
+- **Cross-tool skill support** — Codex manifest, shared `.agents/skills/` path, and instructions for tools without slash commands.
+- **Team profile template** — ticket, branch, CI, QA, flag, analytics, PR, and lessons conventions.
+- **Safety rules** — untrusted input, secret handling, per-write approval, forbidden repository changes, and permission pre-flight boundaries.
+- **Read-only PR requirements** — branch rules, protection, CODEOWNERS, checks, signing, template, naming, and labels.
+- **Two-part QA handoff** — plain-language ticket summary and separate test steps; optional neutral test-case table.
+- **Risk scoring** — Low, Medium, and High with checks that add review and never remove the person.
+- **Flag-guarded rollout** — staged exposure, kill switch, owner, and cleanup condition for Medium/High user-visible changes.
+- **Traceability table** — acceptance criteria linked to chunks and checks, then compared with the final diff.
+- **Second-opinion review** — independent, evidence-ranked findings for Medium/High risk and Deep runs.
+- **Pre-mortem** — failure stories converted to a check and rollout WATCH item.
+- **Lessons file** — approved, dated entries read by matching area, with stale entries flagged.
+- **Cost meter** — per-stage time, gate wait, agents/models, rework, and reported tokens or credits.
+- **Play-back step** — at Understand the agent says the ticket back in its own words and the person agrees it; the agreed play-back is recorded as `UNDERSTOOD`.
+- **Progress board** — `references/progress.md` shows the stage, what is done, what is left, and what needs the person. It is shown at stage starts, chunk and wave ends, and every wait, with a start guide at the beginning of a run.
+- **`/upscale-status`** — read-only. Shows the board from the run file, also in a fresh session, and says so when the run file and the repository disagree.
+- **Run file `STATE` and `UNDERSTOOD` lines** — the run file is now written whenever a chunk changes state, not only at gates.
+- **Simple chat** — `references/chat.md`: full shapes stay in the run file; the chat gets a short plain version with one clear ask, and failures, risks and guesses are always said.
+- **Model tiers** — strong, standard and light, chosen per chunk at Split and shown in the plan. High-risk work never goes to light; a failed check retries once one tier up.
+- **Agent settings** — `references/config.md` and `/upscale-config`. For this session the person sets the implementer and reviewer: model, effort and count (implementer up to 1–4 at once, reviewer 1–3 independent). Merged field by field: session, personal `~/.upscale/config.yaml`, team profile, built-in defaults. Saved only on request. The run file keeps a `CONFIG` line and the board shows an `Agents:` line. The team profile's earlier tier-names block is now an `agents:` and `defaults:` block. Never changes approvals, checks or caps.
+- **Optional Ponytail code style** — `code_style: ponytail` asks "does this already exist?" at Split, briefs implementers to use the separate MIT ponytail skill, lets the reviewer use `ponytail-review`, and lists `shortcut:` comments at Launch. Every acceptance criterion keeps its check. Off by default; never installed for the person.
+
+### Changed
+
+- **Understand** now checks readiness, repository guidance, team profile, lessons, and risk before planning.
+- **Split and Launch** now inspect target branch rules and reviewers without changing repository settings.
+- **Accept and Launch** require approval for each shared-tool write and keep QA steps separate from ticket summaries.
+- **Autopilot** never pre-approves ticket, chat, PR, release, or build writes, and waits for the person to agree the play-back and confirm the track.
+- **Run file and `/upscale-check`** now carry stage-order traceability and print cost beside the metric outcome.
+- **README and manifests** document v2 tracks, commands, cross-tool use, team profiles, and version 2.0.0.
+
+
+## 1.2.0
+
+Adds the orchestrator-and-agents model for parallel work. No new stages; one new command.
+
+### Added
+
+- **`references/parallel.md`** — the full playbook: where parallelism applies, the chunk graph,
+  waves, worktree isolation, the join, collision classes, and when not to parallelise.
+- **`/upscale-wave`** — dispatch a wave of independent chunks to several agents, each in its own
+  worktree, then join in the graph's order, review each diff separately and run the wave gate.
+- **The chunk graph at Break down.** The chunk list becomes a graph: exact files per chunk, and
+  which chunks must land first. Two chunks share a wave only with disjoint files, no shared
+  contract, independently passing gates and no ordering assumption — all four.
+- **Waves at Implement.** The riskiest chunk, and any chunk defining a contract, runs alone.
+  Width capped at three or four.
+- **Two standing rules.** *The orchestrator holds no chunk* while agents are running, and
+  *serial by default, parallel by plan*.
+- **Read-only fan-out** at Overview, and parallel option costing at Resolve — each costing agent
+  must name the strongest argument against the option it costed.
+- **Collision classes** — textual, semantic, duplicate invention, contract drift — with what
+  catches each. Only the first is loud.
+- Run file gains a `WAVES` section; the brief gains a worktree section and one line per sibling
+  chunk; a wave report shape; parallel-specific hard stops for autopilot.
+- A wave diagram in the README and on the spec page, light and dark.
+
+### Changed
+
+- The Implement gate now requires every wave joined and its gate green, and says plainly that a
+  chunk failing twice stops the whole wave.
+- The permission pre-flight covers every agent in a wave, worktree creation included.
+
 ## 1.1.0
 
 Integrates a pre-publication review of the flow. No new stages, no new commands.
@@ -25,8 +105,8 @@ Integrates a pre-publication review of the flow. No new stages, no new commands.
   between merge and evidence. The revert threshold asks *is this actively hurting*; the failure
   condition asks *did this work*.
 - **Named owner and a condition trigger** on the follow-up. A follow-up that was never run is
-  itself a finding, and **orbit closure rate** is the flow's own metric.
-- **A new requirement is a new orbit**, as a standing rule.
+  itself a finding, and **evaluation rate** is the flow's own metric.
+- **A new requirement is a new run**, as a standing rule.
 - A definition of what counts as a **round** in "two rounds, then escalate".
 
 ### Docs

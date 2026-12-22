@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><title>The ORBITS Flow</title><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><title>The UPSCALE Flow</title><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -274,15 +274,12 @@
 
 <header class="top">
   <p class="eyebrow">A working agreement for shipping software with agents</p>
-  <h1>The ORBITS Flow</h1>
+  <h1>The UPSCALE Flow</h1>
   <p class="lede">Six stages from a <strong>measured problem</strong> to a
   <strong>verified fix</strong>. Each one ends at a gate that a person opens. Work does not
   move forward because it feels finished — it moves forward because the gate opened.</p>
-  <p class="lede" style="font-size:16px;color:var(--muted);margin-bottom:24px"><strong>O</strong>verview · <strong>R</strong>esolve · <strong>B</strong>reak down ·
-  <strong>I</strong>mplement · <strong>T</strong>est · <strong>S</strong>hip.
-  <em>Resolve</em> means resolving on a course of action, not resolving the ticket. It is called
-  ORBITS because the work comes back around: the follow-up filed at Ship re-enters at
-  Overview, carrying the number it was opened to check.</p>
+  <p class="lede" style="font-size:16px;color:var(--muted);margin-bottom:24px"><strong>U</strong>nderstand · <strong>P</strong>ick · <strong>S</strong>plit · <strong>C</strong>ode · <strong>A</strong>ccept · <strong>L</strong>aunch · <strong>E</strong>valuate.
+  Upscaling turns a blurry photo into a sharp one. This does the same for a ticket: an unclear ticket goes in, a finished change comes out. <em>Evaluate</em> is the check weeks after release: it brings the work back to Understand if the number did not move.</p>
   <div class="meta">
     <span><b>A fix is finished</b> when the number moves, not when it merges</span>
     <span><b>A person</b> opens every gate — or reviews them in one batch, on autopilot</span>
@@ -299,7 +296,7 @@
   <figure>
     <div class="scroller">
       <svg class="dia" viewBox="0 -52 1140 378" role="img"
-           aria-label="Six stages — Overview, Resolve, Break down, Implement, Test, Ship — each followed by a gate that must open before the next begins. Three dashed return paths run backwards: a chunk that fails twice returns from Implement to Break down, work that turns out to be the wrong thing returns from Test to Resolve, and a cause found to be elsewhere returns from Break down to Overview. A solid path returns from Ship all the way to Overview, closing the orbit, carrying the follow-up check on whether the measured problem actually improved.">
+           aria-label="Six stages — Understand, Pick, Split, Code, Accept, Launch — each followed by a gate that must open before the next begins. Three dashed return paths run backwards: a chunk that fails twice returns from Code to Split, work that turns out to be the wrong thing returns from Accept to Pick, and a cause found to be elsewhere returns from Split to Understand. A solid path returns from Launch all the way to Understand, closing the loop, carrying the follow-up check on whether the measured problem actually improved.">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -308,49 +305,49 @@
             <path d="M0,0 L10,5 L0,10 z" fill="var(--gate)"/>
           </marker>
         </defs>
-        <text x="110" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">O</text>
+        <text x="110" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">U</text>
         <rect x="30" y="58" width="160" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".38"/>
-        <text x="110" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Overview</text>
+        <text x="110" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Understand</text>
         <text x="110" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">person + orchestrator</text>
         <line x1="110" y1="118" x2="110" y2="140" stroke="var(--gate)" stroke-width="1.5"/>
         <rect x="36" y="140" width="148" height="46" rx="3" fill="var(--gate-soft)" stroke="var(--gate)" stroke-opacity=".55"/>
         <text x="110" y="158" text-anchor="middle" font-size="10" fill="var(--gate-ink)">problem agreed —</text>
         <text x="110" y="172" text-anchor="middle" font-size="10" fill="var(--gate-ink)">and it has a number</text>
-        <text x="294" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">R</text>
+        <text x="294" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">P</text>
         <rect x="214" y="58" width="160" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".38"/>
-        <text x="294" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Resolve</text>
+        <text x="294" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Pick</text>
         <text x="294" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">person + orchestrator</text>
         <line x1="294" y1="118" x2="294" y2="140" stroke="var(--gate)" stroke-width="1.5"/>
         <rect x="220" y="140" width="148" height="46" rx="3" fill="var(--gate-soft)" stroke="var(--gate)" stroke-opacity=".55"/>
         <text x="294" y="158" text-anchor="middle" font-size="10" fill="var(--gate-ink)">one approach,</text>
         <text x="294" y="172" text-anchor="middle" font-size="10" fill="var(--gate-ink)">one target number</text>
-        <text x="478" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">B</text>
+        <text x="478" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">S</text>
         <rect x="398" y="58" width="160" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".38"/>
-        <text x="478" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Break down</text>
+        <text x="478" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Split</text>
         <text x="478" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">orchestrator</text>
         <line x1="478" y1="118" x2="478" y2="140" stroke="var(--gate)" stroke-width="1.5"/>
         <rect x="404" y="140" width="148" height="46" rx="3" fill="var(--gate-soft)" stroke="var(--gate)" stroke-opacity=".55"/>
         <text x="478" y="158" text-anchor="middle" font-size="10" fill="var(--gate-ink)">plan approved,</text>
         <text x="478" y="172" text-anchor="middle" font-size="10" fill="var(--gate-ink)">permissions cleared</text>
-        <text x="662" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">I</text>
+        <text x="662" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">C</text>
         <rect x="582" y="58" width="160" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".38"/>
-        <text x="662" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Implement</text>
+        <text x="662" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Code</text>
         <text x="662" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">implementer, chunk by chunk</text>
         <line x1="662" y1="118" x2="662" y2="140" stroke="var(--gate)" stroke-width="1.5"/>
         <rect x="588" y="140" width="148" height="46" rx="3" fill="var(--gate-soft)" stroke="var(--gate)" stroke-opacity=".55"/>
         <text x="662" y="158" text-anchor="middle" font-size="10" fill="var(--gate-ink)">every chunk meets</text>
         <text x="662" y="172" text-anchor="middle" font-size="10" fill="var(--gate-ink)">its criteria</text>
-        <text x="846" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">T</text>
+        <text x="846" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">A</text>
         <rect x="766" y="58" width="160" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".38"/>
-        <text x="846" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Test</text>
+        <text x="846" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Accept</text>
         <text x="846" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">person, then orchestrator</text>
         <line x1="846" y1="118" x2="846" y2="140" stroke="var(--gate)" stroke-width="1.5"/>
         <rect x="772" y="140" width="148" height="46" rx="3" fill="var(--gate-soft)" stroke="var(--gate)" stroke-opacity=".55"/>
         <text x="846" y="158" text-anchor="middle" font-size="10" fill="var(--gate-ink)">a human ran it,</text>
         <text x="846" y="172" text-anchor="middle" font-size="10" fill="var(--gate-ink)">all gates green</text>
-        <text x="1030" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">S</text>
+        <text x="1030" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="var(--gate)">L</text>
         <rect x="950" y="58" width="160" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".38"/>
-        <text x="1030" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Ship</text>
+        <text x="1030" y="86" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Launch</text>
         <text x="1030" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">orchestrator</text>
         <line x1="1030" y1="118" x2="1030" y2="140" stroke="var(--gate)" stroke-width="1.5"/>
         <rect x="956" y="140" width="148" height="46" rx="3" fill="var(--gate-soft)" stroke="var(--gate)" stroke-opacity=".55"/>
@@ -376,11 +373,11 @@
 
         <path d="M1030 187 C 1030 322, 110 322, 110 190" fill="none" stroke="var(--gate)" stroke-width="2.2"
               marker-end="url(#ahg)"/>
-        <text x="570" y="310" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="var(--gate)">the orbit closes · weeks later · did the number actually move?</text>
+        <text x="570" y="310" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="var(--gate)">Evaluate · weeks later · did the number actually move?</text>
       </svg>
     </div>
     <figcaption>Every dashed return starts on the expensive side of the flow and lands on the
-    cheap side. That is the argument for spending real time in Overview and Resolve: those two
+    cheap side. That is the argument for spending real time in Understand and Pick: those two
     stages cost messages, and the stages they protect cost days. The solid path is different
     — it is not a failure, it is the flow closing its own loop.</figcaption>
   </figure>
@@ -426,8 +423,8 @@
     </div>
     <div class="rule">
       <h3>Talk early, terse late</h3>
-      <p>Overview and Resolve are cheap and are where the expensive mistakes get caught — take as
-      many rounds as the problem needs. Implement, Test and Ship are where brevity pays. Budget the
+      <p>Understand and Pick are cheap and are where the expensive mistakes get caught — take as
+      many rounds as the problem needs. Code, Accept and Launch are where brevity pays. Budget the
       conversation the opposite way round from the instinct.</p>
     </div>
   </div>
@@ -441,7 +438,7 @@
     <article class="stage">
       <div class="num">O</div>
       <div class="body">
-        <div class="head"><h3>Overview</h3><span class="who">person + orchestrator</span></div>
+        <div class="head"><h3>Understand</h3><span class="who">person + orchestrator</span></div>
         <ul>
           <li>Read the primary record, not a summary — the ticket <em>and its comments</em>, the defect and its occurrences, the PR and its inline comments, the design and its tokens.</li>
           <li><strong>Get the number.</strong> How many people hit this, how often, since when, on what versions. Record the metric, the <em>exact query</em>, the value, the date and the release.</li>
@@ -462,7 +459,7 @@
     <article class="stage">
       <div class="num">R</div>
       <div class="body">
-        <div class="head"><h3>Resolve</h3><span class="who">person + orchestrator</span></div>
+        <div class="head"><h3>Pick</h3><span class="who">person + orchestrator</span></div>
         <ul>
           <li>Two or three real approaches — not one plus two strawmen. If there is genuinely one sensible way, say so.</li>
           <li>Cost each on files touched, blast radius, data migration, reversibility, and fit with the existing code.</li>
@@ -480,31 +477,31 @@
     <article class="stage">
       <div class="num">B</div>
       <div class="body">
-        <div class="head"><h3>Break down</h3><span class="who">orchestrator</span></div>
+        <div class="head"><h3>Split</h3><span class="who">orchestrator</span></div>
         <ul>
           <li>Impact first — who calls this, what breaks. High risk goes to the person <em>before</em> anything is dispatched.</li>
           <li>Read the neighbouring code: how siblings wire dependencies, name things, and write their tests.</li>
           <li>List problems already in the code being touched. Each gets a verdict — fix now, file a ticket, or note. <strong>Default is file a ticket</strong>, so the change stays reviewable.</li>
           <li>Simplicity pass: fewer files? any abstraction used once? would the boring version work?</li>
           <li>Chunk it — three files or fewer each, its own gate command, written acceptance criteria, <strong>riskiest chunk first</strong>.</li>
-          <li><strong>Permission pre-flight</strong>, so Implement runs without stopping.</li>
+          <li><strong>Permission pre-flight</strong>, so the Code stage runs without stopping.</li>
           <li>Decide now what the PR will show, and write the design doc.</li>
-          <li><strong>The cause is elsewhere?</strong> That is a return to Overview, not a quiet rewrite of the problem statement — the baseline was recorded against the stated cause.</li>
+          <li><strong>The cause is elsewhere?</strong> That is a return to Understand, not a quiet rewrite of the problem statement — the baseline was recorded against the stated cause.</li>
         </ul>
       </div>
       <div class="gatebox">
         <div class="gatelabel">Gate</div>
-        <div class="gatetext">The plan is approved and the permissions are cleared. Backing out here costs one conversation; backing out at Test costs a week.</div>
+        <div class="gatetext">The plan is approved and the permissions are cleared. Backing out here costs one conversation; backing out at Accept costs a week.</div>
       </div>
     </article>
 
     <article class="stage">
       <div class="num">I</div>
       <div class="body">
-        <div class="head"><h3>Implement</h3><span class="who">implementer, chunk by chunk</span></div>
+        <div class="head"><h3>Code</h3><span class="who">implementer, chunk by chunk</span></div>
         <ul>
           <li>One chunk per brief, and the brief is self-contained — assume no memory of the repo.</li>
-          <li>Standing authorisation included, or the reply comes back as a design and the question "shall I proceed?". Break down was the planning; the brief is the approval.</li>
+          <li>Standing authorisation included, or the reply comes back as a design and the question "shall I proceed?". Split was the planning; the brief is the approval.</li>
           <li>Effort dialled per chunk, not per task: cheap for mechanical work, expensive for concurrency and migrations.</li>
           <li>Each chunk's diff reviewed against that chunk's criteria, and its gate run first-hand, before the next begins.</li>
           <li>Findings get fixed <em>or defended</em>. When a defence is right, the finding is dropped — plainly.</li>
@@ -512,20 +509,20 @@
       </div>
       <div class="gatebox">
         <div class="gatelabel">Gate</div>
-        <div class="gatetext">Every chunk green, then the full suite. Two failures on one chunk means the plan was wrong — go back to Break down, do not grind.</div>
+        <div class="gatetext">Every chunk green, then the full suite. Two failures on one chunk means the plan was wrong — go back to Split, do not grind.</div>
       </div>
     </article>
 
     <article class="stage">
       <div class="num">T</div>
       <div class="body">
-        <div class="head"><h3>Test</h3><span class="who">person, then orchestrator</span></div>
+        <div class="head"><h3>Accept</h3><span class="who">person, then orchestrator</span></div>
         <ul>
           <li><strong>A human exercises the change in a real environment before it ships</strong> — not a test suite standing in for a person. The person runs it from an exact script: build, path, before, after, setup, and the one thing most likely to be subtly wrong.</li>
           <li>What "in your hands" means depends on what you build — a device for an app, a browser for a front end, a real request against a running instance for a service, a consumer project for a library, a dry run on real-shaped data for a pipeline.</li>
           <li>Naming the setup matters: some bugs are invisible without a specific device setting, feature flag, account state or data shape in place.</li>
           <li>UI work is compared against the design frame and its tokens — the numbers, not the vibe. Previews added for the states this change affects.</li>
-          <li><strong>Capture the pictures here</strong>, while the build is on a device and the state is set up. Ship needs them and reconstructing them later costs far more.</li>
+          <li><strong>Capture the pictures here</strong>, while the build is on a device and the state is set up. Launch needs them and reconstructing them later costs far more.</li>
           <li>Then every gate, run first-hand: code review, formatter, linter, the full suite, coverage. A tool that cannot run locally is <em>said</em> not to have run.</li>
         </ul>
       </div>
@@ -538,15 +535,15 @@
     <article class="stage">
       <div class="num">S</div>
       <div class="body">
-        <div class="head"><h3>Ship</h3><span class="who">orchestrator</span></div>
+        <div class="head"><h3>Launch</h3><span class="who">orchestrator</span></div>
         <ul>
           <li><strong>Findings first, PR second.</strong> Say what the diff contains and what was left out, before creating anything.</li>
           <li>Stage files by name, never a bare add-all. Commit and push only when the person asks.</li>
           <li><strong>Attach the proof</strong> — before and after, side by side. For a fix, the "before" is the argument.</li>
           <li>PR body in simple English, one screen or less. Design notes in a collapsed section.</li>
-          <li>Link back: the PR onto the ticket, and every adjacent finding marked TICKET during Break down gets filed now.</li>
+          <li>Link back: the PR onto the ticket, and every adjacent finding marked TICKET during Split gets filed now.</li>
           <li><strong>Name the rollout</strong> — flag, staged or straight to everyone; how it gets turned off without a new release; the number that says revert <em>now</em> rather than waiting for the follow-up; and who is watching, for how long. The weeks between merge and evidence are where bad releases live, and nothing else in the flow is watching them.</li>
-          <li><strong>File the follow-up</strong> that re-runs the baseline query once the release has real adoption. It carries a <strong>named owner</strong> — a person, not a team — and its trigger is a condition rather than a date. Without it the orbit never closes.</li>
+          <li><strong>File the follow-up</strong> that re-runs the baseline query once the release has real adoption. It carries a <strong>named owner</strong> — a person, not a team — and its trigger is a condition rather than a date. Without it Evaluate never happens.</li>
         </ul>
       </div>
       <div class="gatebox">
@@ -561,7 +558,7 @@
 <section>
   <h2>Not a mobile process</h2>
   <p class="sub">It was written from mobile practice and the examples show it, but only the
-  examples are mobile-shaped. The rule at Test is that a human exercises the change in a real
+  examples are mobile-shaped. The rule at Accept is that a human exercises the change in a real
   environment before it ships. What that means depends on what you build.</p>
 
   <div class="scroll-x">
@@ -577,33 +574,33 @@
 
   <p style="margin-top:22px">The number moves the same way. A crash rate, a p95, an adoption
   share and a row-error count are all trailing numbers with a query behind them. The stage that
-  changes shape is Test; the rest of the flow does not notice what you build.</p>
+  changes shape is Accept; the rest of the flow does not notice what you build.</p>
 </section>
 
 <section>
-  <h2>Closing the loop</h2>
+  <h2>Evaluate: closing the loop</h2>
   <div class="cycle-note">
     <p><strong>A merged pull request is a claim, not evidence.</strong> The evidence arrives
     weeks later, in the data. This is the step almost every team skips, and it is the reason
-    the flow is called ORBITS.</p>
+    it is the E in UPSCALE.</p>
   </div>
 
-  <p>Overview records where the problem started. Resolve says what should change. Ship files a
+  <p>Understand records where the problem started. Pick says what should change. Launch files a
   ticket that goes and checks.</p>
 
-  <pre class="shape"><b>BASELINE</b>  recorded at Overview
+  <pre class="shape"><b>BASELINE</b>  recorded at Understand
   metric      crash-free sessions on the checkout screen
   query       &lt;the exact query — it has to be re-runnable&gt;
   value       97.1%
   date        2026-09-01
   version     12.3
 
-<b>TARGET</b>    agreed at Resolve
+<b>TARGET</b>    agreed at Pick
   target      above 99.5%
   check at    12.4, once adoption passes 40%
   failure     still below 98%, or crashes move to another screen
 
-<b>FOLLOW-UP</b> filed at Ship
+<b>FOLLOW-UP</b> filed at Launch
   claim       what this change was supposed to fix
   owner       a named person, not a team
   trigger     a condition — adoption threshold, error volume, a release tag
@@ -620,7 +617,7 @@
   <table class="grid">
     <tr><th>Outcome</th><th>What it means</th><th>What happens</th></tr>
     <tr><td>Moved as expected</td><td>The fix worked</td><td>Close it, and say so on the original ticket. This is how a team learns which fixes actually work.</td></tr>
-    <tr><td>Did not move</td><td>Wrong, incomplete, or aimed at the wrong cause</td><td>Reopen at <strong>Overview</strong> — now with better data than the first time.</td></tr>
+    <tr><td>Did not move</td><td>Wrong, incomplete, or aimed at the wrong cause</td><td>Reopen at <strong>Understand</strong> — now with better data than the first time.</td></tr>
     <tr><td>Moved, something else worse</td><td>The negative check earned its keep</td><td>New problem, new pass. Better found by you than by a user.</td></tr>
     <tr><td>Never checked</td><td>The flow dropped its own closing step</td><td>Report it as a finding. A follow-up that sat unopened past its trigger is worse than one never filed, because everyone believed the number had been checked.</td></tr>
   </table>
@@ -629,14 +626,14 @@
   <p style="margin-top:24px">The follow-up is a ticket whose entire job is to ask an
   uncomfortable question about work already marked done — the first kind to rot in any backlog.
   That is why it carries a named owner and a condition rather than a date. If it keeps rotting
-  anyway, the flow has an honest metric of its own: <strong>orbit closure rate</strong> — of the
+  anyway, the flow has an honest metric of its own: <strong>evaluation rate</strong> — of the
   runs that filed a follow-up, what share actually got checked.</p>
 </section>
 
 <section>
   <h2>The run file</h2>
   <p class="sub">The one piece of state the flow keeps. Without it, everything the early stages
-  produced lives in a conversation that will not survive the weeks between Ship and the
+  produced lives in a conversation that will not survive the weeks between Launch and the
   follow-up.</p>
 
   <pre class="shape"><b>PROBLEM</b>     one line
@@ -662,7 +659,7 @@
   not a process.</strong></p>
 </section>
 <section>
-  <h2>Inside Implement</h2>
+  <h2>Inside the Code stage</h2>
   <p class="sub">The chunk loop is where fail-fast actually lives. A hundred lines reviewed in
   four passes of twenty-five beats a hundred reviewed once — because when chunk two is wrong,
   chunks three and four have not been built on top of it yet.</p>
@@ -670,7 +667,7 @@
   <figure>
     <div class="scroller">
       <svg class="dia" viewBox="0 0 980 250" role="img"
-           aria-label="The craft loop: a brief goes to the implementer, the resulting diff is reviewed and its gate run first-hand, a clean result passes the chunk gate to the next chunk, and findings go to a debate step that returns fixes to the implementer for at most two rounds. A chunk that fails twice returns to the break-down stage.">
+           aria-label="The craft loop: a brief goes to the implementer, the resulting diff is reviewed and its gate run first-hand, a clean result passes the chunk gate to the next chunk, and findings go to a debate step that returns fixes to the implementer for at most two rounds. A chunk that fails twice returns to the Split stage.">
         <defs>
           <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -719,7 +716,7 @@
 
         <path d="M670 101 C 670 226, 200 238, 108 238" fill="none" stroke="var(--gate)" stroke-width="1.4"
               stroke-dasharray="4 3" marker-end="url(#ahg2)"/>
-        <text x="644" y="234" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--gate)">fails twice → the plan was wrong, back to Break down</text>
+        <text x="644" y="234" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--gate)">fails twice → the plan was wrong, back to Split</text>
       </svg>
     </div>
     <figcaption>The implementer reading and typing in its own context is where the saving comes
@@ -729,7 +726,91 @@
 </section>
 
 <section>
-  <h2>No interruptions during Implement</h2>
+  <h2>Working in parallel</h2>
+  <p class="sub">One orchestrator, several agents, one wave at a time. Parallelism buys
+  wall-clock time. It does not buy tokens — three agents reading the same repo cost about three
+  times one agent reading it — and it does not buy quality. What it costs is a dependency graph
+  you have to get right, a join step, and a class of bug that only appears where two correct
+  changes meet.</p>
+
+  <figure>
+    <div class="scroller">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/upscale-wave-dark.svg">
+        <img src="assets/upscale-wave-light.svg" style="display:block;width:100%;min-width:760px"
+             alt="One wave of parallel chunks. The riskiest chunk runs alone in wave zero. Wave one dispatches three chunks at once, each in its own worktree running its own gate. They join in the order the chunk graph records, each diff is reviewed against its own criteria, and the wave gate runs over everything integrated before the next wave starts.">
+      </picture>
+    </div>
+    <figcaption>The join is the step parallelism adds, and the step people skip. Integrate in
+    the graph's order — not the order agents happened to finish in — so a failure is
+    reproducible.</figcaption>
+  </figure>
+
+  <div class="rules" style="margin-top:20px">
+    <div class="rule">
+      <h3>The orchestrator holds no chunk</h3>
+      <p>While agents are running it writes no code. An orchestrator that is also implementing
+      cannot referee a collision it created, and will not notice a wave going wrong until it
+      comes up for air. It reads diffs as they land, arbitrates, and plans the next wave.</p>
+    </div>
+    <div class="rule">
+      <h3>Serial by default, parallel by plan</h3>
+      <p>Split stops producing a list and produces a graph: for each chunk, the exact files
+      it may write to and the chunks that must land first. Nothing runs beside anything else
+      because it looks unrelated.</p>
+    </div>
+    <div class="rule">
+      <h3>One tree per agent</h3>
+      <p>A worktree per chunk, and that chunk's gate runs inside it — a gate that passed
+      somewhere else proves nothing. A shared checkout with a file split is not isolation; it is
+      a convention that holds until one agent runs a formatter.</p>
+    </div>
+    <div class="rule">
+      <h3>Review each diff on its own</h3>
+      <p>Never read the combined diff as one change: that gives four chunks the scrutiny of one.
+      Each diff goes against its own chunk's criteria, separately, at the join.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:20px;margin:40px 0 6px">Four tests, all four, said out loud</h3>
+  <p class="sub">Two chunks may share a wave only if every one of these holds. If you cannot say
+  them all, the chunks are sequential — assume sequential until proven otherwise.</p>
+  <ol class="disc">
+    <li><b>Disjoint files.</b> No path appears in both. Not "unlikely to conflict" — disjoint.</li>
+    <li><b>No shared contract.</b> Neither changes a signature, schema, wire format, resource name or config key that the other reads or writes.</li>
+    <li><b>Independent gates.</b> Each chunk's gate command passes with only that chunk applied.</li>
+    <li><b>No ordering assumption.</b> Neither brief says "after the other one".</li>
+  </ol>
+
+  <p style="margin-top:22px">The riskiest chunk, and any chunk that defines a contract others
+  depend on, runs <strong>alone</strong>. The old rule — riskiest chunk first — survives
+  parallelism by becoming the rule that the riskiest chunk never shares a wave. Width is capped
+  at three or four: past that it is the join review that fails, not the code.</p>
+
+  <h3 style="font-size:20px;margin:40px 0 6px">Collisions, in rising order of nastiness</h3>
+  <div class="scroll-x">
+  <table class="grid">
+    <tr><th>Kind</th><th>What it looks like</th><th>Caught by</th></tr>
+    <tr><td>Textual</td><td>Two agents edited the same lines</td><td>Git, immediately</td></tr>
+    <tr><td>Semantic</td><td>No file overlap; both changed behaviour that has to agree — two call sites of one contract, two migrations, two cache keys</td><td>Only the wave gate, or nothing</td></tr>
+    <tr><td>Duplicate invention</td><td>Both wrote the same helper with different names</td><td>Only a human reading both diffs</td></tr>
+    <tr><td>Contract drift</td><td>One chunk widened an interface the other narrowed, and both gates passed</td><td>Usually production</td></tr>
+  </table>
+  </div>
+
+  <p style="margin-top:22px">Textual collisions are the harmless ones — they are loud. Plan
+  against the other three. At every join, ask it explicitly: did any two chunks change the same
+  behaviour, invent the same thing, or move the same contract in different directions?</p>
+
+  <div class="cycle-note" style="margin-top:28px">
+    <p><strong>If you are not sure the chunks are independent, they are not.</strong> The flow
+    is built on returns being cheap, and a bad wave is the one return that is not: four agent
+    runs, a broken integration, and the time to work out which chunk lied.</p>
+  </div>
+</section>
+
+<section>
+  <h2>No interruptions during the Code stage</h2>
   <p class="sub">Every approval prompt mid-implementation breaks the loop, costs a context
   switch, and tempts everyone toward a blanket "allow everything" that removes the prompts
   worth keeping.</p>
@@ -754,7 +835,7 @@
       device tooling, the analytics and design services the flow reads from.</p>
     </div>
     <div class="rule">
-      <h3>Once per task, at Break down</h3>
+      <h3>Once per task, at Split</h3>
       <p>The plan already names the files and the gates. From it, predict only what is
       <em>new</em> — a module not built before, a service read for the first time, a scratch
       path. Two minutes here buys an uninterrupted run.</p>
@@ -790,7 +871,7 @@
   used to produce. The medium changes, the obligation does not.</p>
 
   <ol class="disc" style="margin-top:22px">
-    <li><b>Capture during Test</b>, while the build is on a device and the state is already set up. Reconstructing it later costs far more.</li>
+    <li><b>Capture during Accept</b>, while the build is on a device and the state is already set up. Reconstructing it later costs far more.</li>
     <li><b>Before and after, side by side</b>, beats after-only. For a fix, the "before" is the whole argument.</li>
     <li><b>Most platform CLIs cannot upload images to a pull request</b> — hosting normally happens through the web interface. So capture the files, name them clearly, and hand over a ready-made markdown block to drop in. Do not pretend an automated upload happened, and do not commit screenshots into the source tree to work around it.</li>
   </ol>
@@ -814,7 +895,7 @@
   <figure>
     <div class="scroller">
       <svg class="dia" viewBox="0 0 1020 200" role="img"
-           aria-label="Autopilot covers the first four stages — Overview, Resolve, Break down and Implement — opening their gates itself and logging each decision. It hands control back to the person at Test, and Ship proceeds normally under human control.">
+           aria-label="Autopilot covers the first four stages — Understand, Pick, Split and Code — opening their gates itself and logging each decision. It hands control back to the person at Accept, and Launch proceeds normally under human control.">
         <defs>
           <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -825,13 +906,13 @@
         <text x="310" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="var(--gate)">AUTOPILOT — GATES SELF-OPENED, EACH ONE LOGGED</text>
 
         <rect x="36" y="80" width="126" height="38" rx="3" fill="var(--surface)" stroke="currentColor" stroke-opacity=".35"/>
-        <text x="99" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Overview</text>
+        <text x="99" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Understand</text>
         <rect x="176" y="80" width="126" height="38" rx="3" fill="var(--surface)" stroke="currentColor" stroke-opacity=".35"/>
-        <text x="239" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Resolve</text>
+        <text x="239" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Pick</text>
         <rect x="316" y="80" width="126" height="38" rx="3" fill="var(--surface)" stroke="currentColor" stroke-opacity=".35"/>
-        <text x="379" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Break down</text>
+        <text x="379" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Split</text>
         <rect x="456" y="80" width="128" height="38" rx="3" fill="var(--surface)" stroke="currentColor" stroke-opacity=".35"/>
-        <text x="520" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Implement</text>
+        <text x="520" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Code</text>
 
         <line x1="163" y1="99" x2="173" y2="99" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah3)"/>
         <line x1="303" y1="99" x2="313" y2="99" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah3)"/>
@@ -843,9 +924,9 @@
         <rect x="652" y="66" width="348" height="66" rx="5" fill="var(--surface)" stroke="currentColor" stroke-opacity=".45"/>
         <text x="826" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="var(--muted)">PERSON HAS THE CONTROLS</text>
         <rect x="668" y="80" width="150" height="38" rx="3" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
-        <text x="743" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Test</text>
+        <text x="743" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Accept</text>
         <rect x="834" y="80" width="150" height="38" rx="3" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
-        <text x="909" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Ship</text>
+        <text x="909" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Launch</text>
         <line x1="819" y1="99" x2="829" y2="99" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah3)"/>
 
         <text x="743" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">needs a person</text>
@@ -854,8 +935,8 @@
         <text x="909" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">cannot be quietly undone</text>
       </svg>
     </div>
-    <figcaption>The two gates autopilot never opens are not policy choices. Test needs a
-    person holding a device; Ship sends work somewhere it cannot be quietly retrieved from.
+    <figcaption>The two gates autopilot never opens are not policy choices. Accept needs a
+    person holding a device; Launch sends work somewhere it cannot be quietly retrieved from.
     Everything before them is where the waiting actually lives.</figcaption>
   </figure>
 
@@ -938,15 +1019,15 @@
       Nothing lands while contested.</p>
     </div>
     <div class="rule">
-      <h3>A new requirement is a new orbit</h3>
-      <p>Something added halfway through Implement gets its own Overview and its own number, and
+      <h3>A new requirement is a new run</h3>
+      <p>Something added halfway through the Code stage gets its own Understand stage and its own number, and
       either waits or runs beside this one. Folding it in is how a scoped change becomes a
       four-week branch with no baseline for the half that got added. The one exception: a
-      requirement that invalidates the chosen approach is a return to Resolve, not a new orbit.</p>
+      requirement that invalidates the chosen approach is a return to Pick, not a new run.</p>
     </div>
     <div class="rule">
       <h3>Abort is a valid outcome</h3>
-      <p>At Overview and Break down the honest answer may be that the ticket is wrong, already fixed,
+      <p>At Understand and Split the honest answer may be that the ticket is wrong, already fixed,
       or not worth the cost. Say it and stop. Do not build something to avoid an awkward
       conversation.</p>
     </div>
@@ -1002,7 +1083,7 @@
   </table>
   </div>
 
-  <p style="margin-top:28px">Two capable agents are available, so debate at Implement is real
+  <p style="margin-top:28px">Two capable agents are available, so debate at the Code stage is real
   rather than ceremonial. A team with one agent runs the same five stages and puts the
   findings to a person instead.</p>
 
@@ -1012,7 +1093,7 @@
   <div class="reality">
     <dl>
       <dt>No CI</dt>
-      <dd>The gates run on a laptop and nowhere else. That makes the Test and Ship stages the entire
+      <dd>The gates run on a laptop and nowhere else. That makes the Accept and Launch stages the entire
       safety net rather than a redundant local check.</dd>
 
       <dt>Commit hook never fires</dt>
@@ -1041,10 +1122,10 @@
 </section>
 
 <footer>
-  <b>Overview</b> of the problem, with a number · <b>Resolve</b> on an approach, with a target<br>
-  <b>Break down</b> into chunks, clear the permissions · <b>Implement</b> one at a time<br>
-  <b>Test</b> it in a real environment, by hand · <b>Ship</b> it with proof and a way back<br>
-  then go back and check the number moved — that is the orbit closing
+  <b>Understand</b> the problem, with a number · <b>Pick</b> an approach, with a target<br>
+  <b>Split</b> it into chunks, clear the permissions · <b>Code</b> them one at a time<br>
+  <b>Accept</b> it in a real environment, by hand · <b>Launch</b> it with proof and a way back<br>
+  then <b>Evaluate</b>: go back and check the number moved
 </footer>
 
 </div>

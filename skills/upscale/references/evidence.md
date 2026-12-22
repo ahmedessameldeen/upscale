@@ -15,7 +15,7 @@ the change reviews it better than one reading a description of it.
 
 ## Three rules
 
-1. **Capture during Test**, while the build is on a device and the state is already set up.
+1. **Capture during Accept**, while the build is on a device and the state is already set up.
    Reconstructing it later costs far more.
 2. **Before and after, side by side**, beats after-only. For a fix, the "before" is the whole
    argument.

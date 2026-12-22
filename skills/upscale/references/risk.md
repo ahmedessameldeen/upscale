@@ -1,0 +1,31 @@
+# Risk level
+
+Score at Understand and confirm at Pick. Give one line for each factor and a final level.
+Risk adds checks; it never removes the person from a decision.
+
+| Factor | Consider |
+|---|---|
+| Sensitive area | Money/payments, authentication/session, personal data, migrations/storage schema, build/release config, app startup, analytics/event contracts consumed by other teams, permissions. |
+| Blast radius | Users, screens, modules, and teams affected. |
+| Reversibility | Can it be turned off without a release? Mobile store releases cannot be rolled back quickly. |
+| Flag guard | Can exposure be guarded and stopped without a new release? |
+
+Output:
+
+```
+SENSITIVE   <reason>
+BLAST       <reason>
+REVERSIBLE  <reason>
+FLAG        <reason>
+RISK        Low | Medium | High — <short reason>
+```
+
+Mapping:
+
+- **Low:** standard review.
+- **Medium:** code owner review and second-opinion review; flag-guard user-visible changes.
+- **High:** Deep track, pre-mortem, second-opinion review, domain-owner or two human approvals,
+  and flag-guarded rollout with staged percentages.
+
+High risk forces Deep. Medium risk cannot use Quick. These checks are minimums; a person may
+require more.

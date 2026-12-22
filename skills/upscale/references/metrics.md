@@ -1,24 +1,24 @@
 # The number
 
-Overview records where the problem started. Resolve says what should change. Ship files a
-ticket that goes and checks.
+Understand records where the problem started. Pick says what should change. Launch files a
+ticket that goes and checks. That check is Evaluate.
 
 ## The three shapes
 
 ```
-BASELINE  recorded at Overview
+BASELINE  recorded at Understand
   metric      crash-free sessions on the checkout screen
   query       <the exact query — it has to be re-runnable>
   value       97.1%
   date        2026-09-01
   version     12.3
 
-TARGET    agreed at Resolve
+TARGET    agreed at Pick
   target      above 99.5%
   check at    12.4, once adoption passes 40%
   failure     still below 98%, or crashes move to another screen
 
-FOLLOW-UP filed at Ship
+FOLLOW-UP filed at Launch
   claim       what this change was supposed to fix
   owner       a named person, not a team
   trigger     a condition — adoption threshold, error volume, a release tag
@@ -27,7 +27,7 @@ FOLLOW-UP filed at Ship
 ```
 
 The query matters more than the value. A value with no re-runnable query cannot be compared
-to anything later, which means the orbit cannot close.
+to anything later, which means Evaluate cannot happen.
 
 ## Trailing and leading numbers
 
@@ -44,7 +44,7 @@ what success will look like and measure it after.
 | Refactor with no user-visible change | Say so, and name the regret condition instead |
 
 "No baseline" is an honest answer for a fix. It is rarely the honest answer for a feature — it
-usually means nobody has decided what success looks like, which is worth catching at Overview.
+usually means nobody has decided what success looks like, which is worth catching at Understand.
 
 ## When there is genuinely no number
 
@@ -68,7 +68,7 @@ Re-run the **identical** query. Three outcomes, all useful:
 | Outcome | What it means | What happens |
 |---|---|---|
 | Moved as expected | The fix worked | Close it, and say so on the original ticket. This is how a team learns which fixes actually work. |
-| Did not move | Wrong, incomplete, or aimed at the wrong cause | Reopen at **Overview** — now with better data than the first time. |
+| Did not move | Wrong, incomplete, or aimed at the wrong cause | Reopen at **Understand** — now with better data than the first time. |
 | Moved, something else worse | The negative check earned its keep | New problem, new pass. Better found by you than by a user. |
 
 The negative check — "what would say it did *not* work" — is the one people leave out. It is
@@ -80,9 +80,22 @@ The follow-up is a ticket whose entire job is to ask an uncomfortable question a
 already marked done. Those are the first tickets to rot in any backlog.
 
 So when the check did not happen, report that as the outcome — do not let it pass as silence.
-A flow that quietly drops its own closing step is worse than one that never promised it,
+A flow that quietly drops its own Evaluate step is worse than one that never promised it,
 because everyone involved believes the number was checked.
 
 If it keeps happening, the flow is being performed rather than used. The honest metric for
-that is **orbit closure rate**: of the runs that filed a follow-up, what share actually got
+that is **evaluation rate**: of the runs that filed a follow-up, what share actually got
 checked.
+
+At `/upscale-check`, draft a lesson entry if the outcome qualifies under `lessons.md`.
+
+
+## Cost summary
+
+Record cost in the run file by stage. Use wall-clock time for stage work and gate wait separately.
+List agents and models used, plus rework rounds (failed chunk gates and review rounds). Record
+tokens or credits only when the tool reports them; otherwise write **not reported**. Never estimate
+silently.
+
+At `/upscale-check`, print this COST summary beside the metric outcome. It helps the team see where
+agents helped and where they added rework.

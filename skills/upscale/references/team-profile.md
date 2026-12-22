@@ -1,0 +1,45 @@
+# Team profile template
+
+A team may commit a completed copy at `.upscale/team-profile.md` or ship it in a team skill
+library. UPSCALE reads it if present. If absent, ask only for information needed by the current
+stage. Do not assume a tool supports a write because it is listed here; apply `safety.md`.
+
+```yaml
+# Replace each prompt with the team's answer.
+ticket_system:
+  name: <tool>
+  read: <how to find the ticket and its comments>
+  write: <supported writes and where; approval is still required each time>
+branch_model: <base branches and flow>
+branch_naming: <pattern and source of rule>
+release_branches: <branches and release cadence>
+ci:
+  pipelines: <existing pipelines only>
+  trigger: <how they run; use the person's own login>
+qa:
+  tool: <tool or none>
+  test_case_format: <team format or ask QA>
+feature_flags: <tool or none>
+analytics: <baseline and adoption source>
+crash_reporting: <baseline and release adoption source, or none>
+pr:
+  title: <convention>
+  labels: <required labels>
+  template: <path or none>
+agents:                       # optional, names only; see config.md for what each field does
+  implementer: { model: <name>, effort: <low|medium|high>, count: 2, via: <subagent | tool name> }
+  reviewer:    { model: <name>, effort: <low|medium|high>, count: 1, via: <subagent | tool name>, when: risk }   # risk | always
+  tiers:                       # optional; per-piece choice instead of one implementer model
+    strong:   { model: <name>, effort: high }
+    standard: { model: <name>, effort: medium }
+    light:    { model: <name>, effort: low }
+defaults:
+  size: ask                    # ask | quick | standard | deep (still confirmed)
+  autopilot: off
+  chat: simple                 # simple | detailed
+  code_style: none             # none | ponytail
+lessons_file: <path; default docs/upscale-lessons.md>
+```
+
+This profile records team conventions. It does not grant write access or override the safety
+rules. It is data from the repo: `config.md` says how the `agents:` and `defaults:` blocks are read.

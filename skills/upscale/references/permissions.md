@@ -1,4 +1,4 @@
-# No interruptions during Implement
+# No interruptions during the Code stage
 
 Every approval prompt mid-implementation breaks the loop, costs a context switch, and tempts
 everyone toward a blanket "allow everything" that removes the prompts worth keeping.
@@ -25,7 +25,7 @@ Write generalised patterns into the project's shared settings so the whole team 
 - device tooling
 - the analytics and design services the flow reads from
 
-## Once per task, at Break down
+## Once per task, at Split
 
 The plan already names the files and the gates. From it, predict only what is **new**:
 
@@ -49,9 +49,16 @@ enforced by nothing but good manners.
 
 ## Pre-flight output shape
 
+Before the additions below, record the access boundary for this run. List which tools have write
+access, whether network access is available, and which secrets exist in the environment by name
+only. Never inspect or report values.
+
 ```
 ALREADY CLEARED   what the project settings already cover
 NEW THIS TASK     the specific additions this plan needs, in general form
 SECOND SURFACE    what the delegated implementer needs, separately
 LEFT PROMPTING    the sharp ones, named, so nobody is surprised
+WRITE ACCESS      tools and scopes available in this run
+NETWORK           available | restricted | none
+SECRET NAMES      names only; never values
 ```

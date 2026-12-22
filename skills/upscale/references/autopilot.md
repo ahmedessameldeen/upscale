@@ -14,7 +14,7 @@ runs, every diff still gets read, every finding still gets argued.
 
 ```
 ┌─ AUTOPILOT — GATES SELF-OPENED, EACH ONE LOGGED ─┐   ┌─ PERSON HAS THE CONTROLS ─┐
-│  Overview ─► Resolve ─► Break down ─► Implement  │──►│      Test ─► Ship         │
+│       Understand ─► Pick ─► Split ─► Code        │──►│     Accept ─► Launch      │
 └──────────────────────────────────────────────────┘   └───────────────────────────┘
                                           handover      needs a person   leaves the
                                                         holding a device machine —
@@ -22,8 +22,8 @@ runs, every diff still gets read, every finding still gets argued.
                                                                          quietly undone
 ```
 
-The two gates autopilot never opens are not policy choices. Test needs a person holding a
-device; Ship sends work somewhere it cannot be quietly retrieved from. Everything before them
+The two gates autopilot never opens are not policy choices. Accept needs a person holding a
+device; Launch sends work somewhere it cannot be quietly retrieved from. Everything before them
 is where the waiting actually lives.
 
 ## Hard stops — in every mode
@@ -35,6 +35,11 @@ not. When one fires, say **which**, state what you **would have chosen**, and wa
 No baseline number and the change alters behaviour · the evidence contradicts the ticket · an
 abort condition fires — already fixed, not worth the cost, belongs to another system.
 
+**About the gates**
+Wait for the person to agree the play-back of the ticket and to confirm the track; autopilot
+opens the rest. Stop on any readiness verdict other than READY, a
+Medium or High risk score, or a raised track. State the reason and your recommendation.
+
 **About the approach**
 Two approaches score within a hair of each other · the change is one-way — a migration, a
 stored format, data already on people's devices · it touches auth, payments, personal data,
@@ -43,10 +48,13 @@ deletion, release or signing · blast radius is HIGH or CRITICAL.
 **About the work**
 A chunk fails twice — a wrong plan does not improve by being retried harder · a finding is
 still contested after two rounds · the change reaches into a submodule or generated code ·
-permissions are needed that the pre-flight did not anticipate.
+permissions are needed that the pre-flight did not anticipate · a high-risk chunk, or one that
+failed its check, needs a model choice (`config.md`).
 
 **Always**
 Anything that leaves the machine: push, pull request, ticket writes, deploys, messages.
+Autopilot never pre-approves shared-tool writes; each write needs the exact text shown and the
+person’s approval.
 
 ## The decision log
 
@@ -64,8 +72,9 @@ UNDO        how to reverse this if you disagree
 
 **A gate opened without an entry was skipped, not automated.**
 
-Entries go into the run file, not only into the conversation. A decision log that disappears
-with the session cannot be reviewed, which defeats the point of logging it.
+Entries go into the run file in full, not only into the conversation. A decision log that
+disappears with the session cannot be reviewed, which defeats the point of logging it. At the
+handover, the chat gets one plain line per decision (`chat.md`) and names the file.
 
 ## When to use it
 
