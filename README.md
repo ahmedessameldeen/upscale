@@ -2,8 +2,8 @@
 
 **A working agreement for shipping software with agents.**
 
-Six stages from a **measured problem** to a **verified fix**, and one check after release. Each of
-the six ends at a gate that a person opens. Work does not move forward because it feels finished —
+Seven steps from a **measured problem** to a **verified fix**: six stages, then Evaluate, a check
+after release. Each of the six ends at a gate that a person opens. Work does not move forward because it feels finished —
 it moves forward because the gate opened.
 
 **U**nderstand · **P**ick · **S**plit · **C**ode · **A**ccept · **L**aunch · **E**valuate
@@ -18,7 +18,7 @@ recorded at Understand, and the work comes back there if the number did not move
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/upscale-flow-dark.svg">
     <img src="docs/assets/upscale-flow-light.svg" width="100%"
-         alt="The UPSCALE flow. Six stages left to right — Understand, Pick, Split, Code, Accept, Launch — each ending at a gate a person opens. Dashed arrows return work to an earlier stage: Split to Understand when the cause is elsewhere, Code to Split when a chunk fails twice, Accept to Pick when the code is right but solves the wrong thing. A solid arrow runs from Launch back to Understand: Evaluate, weeks later, checks whether the number moved.">
+         alt="The UPSCALE flow. Seven steps left to right — Understand, Pick, Split, Code, Accept, Launch, Evaluate — with the first six ending at a gate a person opens. Evaluate checks weeks after release. Dashed arrows return work to an earlier stage: Split to Understand when the cause is elsewhere, Code to Split when a chunk fails twice, Accept to Pick when the code is right but solves the wrong thing. A solid path returns from Evaluate to Understand when the number did not move.">
   </picture>
 </p>
 

@@ -12,7 +12,7 @@
     {
       "name": "upscale-flow",
       "source": "./",
-      "description": "Six stages from a measured problem to a verified fix — Understand, Pick, Split, Code, Accept, Launch. Each ends at a gate a person opens. Adds the UPSCALE skill plus /upscale commands for running the flow, dispatching waves of parallel agents, batching gates on autopilot, briefing implementers, clearing permissions, and closing the loop on the number.",
+      "description": "Seven steps from a measured problem to a verified fix — Understand, Pick, Split, Code, Accept, Launch, Evaluate. The first six end at a gate a person opens; Evaluate checks weeks after release. Adds the UPSCALE skill plus /upscale commands for running the flow, dispatching waves of parallel agents, batching gates on autopilot, briefing implementers, clearing permissions, and closing the loop on the number.",
       "strict": false
     }
   ]

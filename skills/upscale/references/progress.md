@@ -86,9 +86,10 @@ Show this once, at the start of a run, before the first board. Skip it if the pe
 know the flow.
 
 ```
-Six steps: understand the ticket, pick a way to do it, split it into pieces, code them,
-you try it and accept it, launch it. I stop after each one and wait for your yes.
-Weeks after release, /upscale-check shows if it really worked.
+Seven steps: understand the ticket, pick a way to do it, split it into pieces, code them,
+you try it and accept it, launch it, then evaluate it. I stop after each of the first six
+and wait for your yes. Evaluate comes weeks after release: /upscale-check shows if it
+really worked.
 Nothing leaves your machine without you.
 You can say:
   yes                go to the next step

@@ -5,9 +5,9 @@ description: Run software work through the UPSCALE flow — Understand, Pick, Sp
 
 # The UPSCALE Flow
 
-Six stages from a **measured problem** to a **verified fix**, and one check after release. Each of
-the six ends at a gate that a person opens. Work does not move forward because it feels finished —
-it moves forward because the gate opened.
+Seven steps from a **measured problem** to a **verified fix**: six stages, then Evaluate, a check
+after release. Each of the six ends at a gate that a person opens. Work does not move
+forward because it feels finished — it moves forward because the gate opened.
 
 **U**nderstand · **P**ick · **S**plit · **C**ode · **A**ccept · **L**aunch · **E**valuate
 
