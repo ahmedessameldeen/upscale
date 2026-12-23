@@ -93,7 +93,7 @@ At `/upscale-check`, draft a lesson entry if the outcome qualifies under `lesson
 ## Cost summary
 
 Record cost in the run file by stage. Use wall-clock time for stage work and gate wait separately.
-List agents and models used, plus rework rounds (failed chunk gates and review rounds). Record
+List agents and models used, plus rework rounds (failed chunk gates and code review rounds). Record
 tokens or credits only when the tool reports them; otherwise write **not reported**. Never estimate
 silently.
 

@@ -24,7 +24,7 @@ air.
 | Understand | Read-only agents on separate sources — the code path, prior art, the design, the numbers | Agreeing the problem. The gate. |
 | Pick | One agent costs each candidate approach | The recommendation, and the choice |
 | Split | Nothing. This stage *designs* the parallelism | All of it |
-| Code | Implementers, one wave at a time, one chunk each | The join, the wave review, the gate |
+| Code | Implementers, one wave at a time, one chunk each; then the code reviewers, each alone | The join, the wave review, the gate, the fix loop |
 | Accept | Automated gates — linter, formatter, suites, coverage | The human exercising it. Always. |
 | Launch | Nothing | All of it. One writer to the remote. |
 
@@ -165,7 +165,8 @@ one implementer model replaces the tiers.
   (`config.md`).
 - The first failed check on light or standard: retry once, one tier up, with the failure in
   the brief. A second failure still means the plan was wrong. Go back to Split.
-- The agent that wrote a chunk never reviews it when another agent is available.
+- The agent that wrote a chunk never reviews it when another agent is available. The code review
+  never uses an agent that wrote any of the code (`stages.md`).
 - A cheaper tier never lowers the check. Same criteria, same gate, run first-hand.
 - If the tool cannot choose a model, or no tiers are named, use what is there and say so.
   Never claim a saving.

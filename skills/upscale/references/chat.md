@@ -28,6 +28,8 @@ can.
    best guess, so the person can just say "yes".
 6. **End with one clear ask**, or say that nothing is needed from the person.
 7. **Say it once.** Do not narrate tool calls. Do not repeat the board or an earlier message.
+   A ticket sync update is not announced; the board's `Ticket:` line shows it. A failed one is
+   said in one line (`ticket-sync.md`).
 8. **Match the person.** Use their language and their level. If they say they do not
    understand, explain it a different way with a small example. Do not say it again in the
    same words.

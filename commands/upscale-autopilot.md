@@ -53,7 +53,10 @@ When one of these fires, say which one, state what you would have chosen, and st
 - Two chunks in a wave turn out to share a file, a contract or an ordering assumption
 - A wave gate fails though every chunk passed alone, and one pass does not explain it
 - Two chunks changed the same behaviour in different directions
-- Anything that leaves the machine: push, PR, ticket writes, deploys, messages
+- Anything that leaves the machine: push, PR, ticket writes, deploys, messages. The two
+  exceptions, ticket sync (`references/ticket-sync.md`) and pushing agreed fixes to the PR
+  (`references/after-pr.md`), run only if the person said yes for this run; autopilot never says
+  yes to either. After the PR opens, a hard stop stays a hard stop
 
 If hard stops are firing often, the task was not routine and this was the wrong mode. Say that
 plainly.

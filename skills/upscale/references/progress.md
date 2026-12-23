@@ -8,6 +8,8 @@ left. Show this board. Do not tell it in prose.
 ```
 UPSCALE · TICKET-123 · Standard
 Agents: implementer small-model/medium up to 2 · reviewer big-model/high x1
+Skills: design-system-component (Code)
+Ticket: synced 14:20
 
 [x] 1. Understand   ticket understood, you approved
 [x] 2. Pick         hide the fee line when it is free
@@ -17,6 +19,7 @@ Agents: implementer small-model/medium up to 2 · reviewer big-model/high x1
       [x] cart screen
       [>] Arabic layout
       [ ] tests
+      [ ] code review
 [ ] 5. Accept
 [ ] 6. Launch
 [ ] 7. Evaluate     weeks after release
@@ -31,6 +34,12 @@ Leave the Evaluate line out when there is no number to check.
 The `Agents:` line comes from the run file's `CONFIG` line (`config.md`). Leave it out when
 nothing is set.
 
+The `Skills:` line shows only when a skill is in use: each name with the step it leads, from the
+run file's `SKILLS` line (`skills.md`). A review skill is already named under Code review.
+
+The `Ticket:` line shows only when ticket sync is on: `Ticket: synced <time>`, or
+`Ticket: not synced, <reason>` (`ticket-sync.md`). Never show "synced" for an update that failed.
+
 Until the person confirms the track, the header shows "size not chosen yet" in place of the track
 name.
 
@@ -40,6 +49,17 @@ failed · `[ ]` not started.
 After a return to an earlier stage, that stage becomes `[>]` and every later one goes back to
 `[ ]`. Add one line with the reason, for example "Back at Pick: the cause is not where the
 ticket said."
+
+After the PR opens, Launch stays `[>]` with one line under it for checks, comments and approvals
+(`after-pr.md`):
+
+```
+[>] 6. Launch       PR open
+      [>] looking after the PR   checks 5 of 6 pass · 2 comments open · 1 of 2 approvals
+```
+
+When nothing watches the PR between looks, "Now" says when the last look was and that nobody is
+watching until the person asks.
 
 ## When to show it
 
@@ -52,9 +72,12 @@ as they are; everything else follows `chat.md`.
 
 ## Keep it honest
 
-- A stage with a gate is `[x]` only after its gate opened.
+- A stage with a gate is `[x]` only after its gate opened. Launch also needs the PR merged; closed
+  without a merge is `[!]`, with the reason.
 - A chunk is `[x]` only after the orchestrator ran its check. An implementer saying "done" is
   not `[x]`.
+- `code review` is the last line under Code, on every track. It is `[x]` only when no must-fix
+  is open and the person saw the result (`stages.md`).
 - On autopilot, write "approved by autopilot", never "you approved".
 - After Launch, put the follow-up's condition on the Evaluate line. Evaluate is `[x]` only after
   `/upscale-check` recorded a result.
@@ -97,5 +120,6 @@ You can say:
   where are we?      I show the board
   stop               I stop and keep the run file
 Commands: /upscale-status shows the board, /upscale-stage jumps to a step,
-/upscale-autopilot batches the early yes answers, /upscale-config sets who builds and reviews.
+/upscale-autopilot batches the early yes answers, /upscale-config sets who builds and reviews
+and which skills to use.
 ```

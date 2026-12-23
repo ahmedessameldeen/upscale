@@ -17,7 +17,8 @@ clears only the first still stalls on the second. Clear both.
 
 ## Once per project
 
-Write generalised patterns into the project's shared settings so the whole team benefits:
+Propose generalised patterns for the project's shared settings, so the whole team benefits. Show
+the exact entries and write them only after the person says yes (`safety.md`):
 
 - the build tool, in general form — not one exact invocation
 - read-only inspection commands

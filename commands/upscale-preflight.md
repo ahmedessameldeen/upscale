@@ -27,6 +27,9 @@ Load the `upscale` skill and read `references/permissions.md`.
    second surface is every agent in it — and creating and removing worktrees is a permission
    too.
 5. **Leave the sharp ones prompting** and name them, so nobody is surprised mid-run.
+6. **Show the exact entries first, for both surfaces, and which file each goes in.** Write them only
+   after the person says yes. A shared project file changes things for the whole team: say so. No
+   yes: change nothing, and say what will still ask.
 
 ## Audit this every time
 

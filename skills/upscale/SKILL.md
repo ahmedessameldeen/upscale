@@ -34,18 +34,14 @@ Three things hold the whole flow up:
 
 Never run two stages in one turn, except Quick's single gate. Never state a gate and keep working while it is discussed.
 
-**The run file is what makes Evaluate possible.** Everything a stage produces — the baseline,
-the rejected options, the target, the failure condition, the chunk list, which gates opened —
-lives in a conversation unless it is written down, and the conversation will not survive the
-weeks between Launch and the follow-up. Write it at every gate and whenever a chunk changes state, keep it beside the work, and
-`/upscale-check` becomes a re-run of a recorded query instead of an archaeology exercise.
+**The run file is what makes Evaluate possible.** Write what each stage produces into it at every
+gate and whenever a chunk changes state. The conversation will not survive until the follow-up.
 
 ## Show progress
 
-The person must always see where the run is. Show the board from `references/progress.md`
-when a stage starts, when a chunk or wave finishes, whenever the run waits for the person, and
-when asked. Show its start guide once, at the start of a run. Update the run file before
-showing the board. A stage is done only after its gate opened.
+The person must always see where the run is. Show the board from `references/progress.md` when a stage
+starts, when a chunk or wave finishes, whenever the run waits for the person, and when asked. Show its
+start guide once, at the start of a run. Update the run file first. A stage is done only after its gate opened.
 
 ## The pipeline
 
@@ -68,10 +64,8 @@ Understand Pick      Split       Code      Accept     Launch
      E · Evaluate · weeks later · did the number actually move?
 ```
 
-Every return path starts on the expensive side and lands on the cheap side. That is the
-argument for spending real time in Understand and Pick: those two stages cost messages, and
-the stages they protect cost days. The path from Evaluate back to Understand is different — it
-is not a failure, it is the check doing its job.
+Every return path lands on the cheap side: Understand and Pick cost messages, the stages they
+protect cost days. The path back from Evaluate is not a failure; it is the check doing its job.
 
 ## Tracks
 
@@ -81,15 +75,15 @@ Raise a track when facts require it and re-gate. Never lower it silently. See `s
 - **Quick:** tiny, Low-risk, about one file / a few dozen lines, no extra visible behaviour.
   Problem, approach, and plan share one short message and one gate; then Code, human Accept, and Launch.
 - **Standard:** the six stages and gates below.
-- **Deep:** six stages, pre-mortem, second opinion, High risk or raised by the person, and flag-guarded rollout by default.
+- **Deep:** six stages, pre-mortem, two code reviewers, High risk or raised by the person, and flag-guarded rollout by default.
 
 ## Without slash commands
 
 In tools without plugin commands, the person can say “run UPSCALE on <ticket>” or
 “UPSCALE readiness check on <ticket>”, or “where are we?” to see the board (same as
 `/upscale-status`). The skill behaves the same. They can also say “use <model> for the implementer”
-(or the reviewer, with an effort and “up to <n>”) to set agents for this session, as
-`/upscale-config` does (`references/config.md`).
+(or the reviewer, with an effort and “up to <n>”), or “use <skill> for <kind of ticket>”, for this
+session, as `/upscale-config` does (`references/config.md`).
 
 ## The gates
 
@@ -103,7 +97,7 @@ In tools without plugin commands, the person can say “run UPSCALE on <ticket>�
 | **Understand** | The agent played the ticket back in its own words and the person agreed it. The problem statement carries a baseline number — or a reasoned "none available". |
 | **Pick** | One approach chosen and the target metric agreed. The rejected options are recorded too. |
 | **Split** | The plan is approved and the permissions are cleared. |
-| **Code** | Every chunk green against its own criteria, every wave joined and its gate green, then the full suite. |
+| **Code** | Every chunk green against its own criteria, every wave joined and its gate green, then the full suite. Then an independent code review, every track: no must-fix open, and the person saw the result. See Code review in `stages.md`. |
 | **Accept** | A human exercised it in a real environment, and every gate is green with numbers from runs you performed yourself. |
 | **Launch** | PR open with proof attached, linked to the ticket, review requirements met, and rollout named when needed. File a follow-up when a metric exists. |
 
@@ -119,7 +113,7 @@ must never collapse into another is the person — the gates exist to be opened 
 | Person | Opens every gate. Decides. Runs the app. | The human |
 | Orchestrator | Owns judgment. Plans, briefs, verifies, argues, lands. | The agent being talked to |
 | Implementer | Writes code from a brief, in its own context. One chunk, one tree. | A delegated coding agent, or the orchestrator itself |
-| Reviewer | Argues against the diff and the plan. | A second agent, if one exists |
+| Reviewer | Reviews the finished diff at the end of Code. Never edits, never approves. | A separate agent that wrote none of the code |
 | Analyst | Pulls the numbers — errors, complaints, funnels, adoption. | The orchestrator with analytics tools |
 
 ## Rules that hold everywhere
@@ -129,23 +123,19 @@ must never collapse into another is the person — the gates exist to be opened 
 - Never read, print, paste, or commit secrets or use production credentials. Use personal
   logins for reads; get approval for each specific write.
 - Show exact text and get approval each time before shared-tool writes. No force-push, protected
-  or base-branch push, or changes to CI, branch rules, or repository settings.
-- Read `references/safety.md` and `permissions.md` at the applicable stage. Autopilot cannot
-  pre-approve shared-tool writes.
+  or base-branch push, or changes to CI, branch rules, or repository settings. Never merge, auto-merge or approve a PR.
+- **Two exceptions, each after the person's yes for this run:** ticket sync, one progress comment, status moves on the agreed map and the PR link on this ticket only (`references/ticket-sync.md`); and pushing agreed fixes to this PR's own branch (`references/after-pr.md`). Nothing else.
+- Read `references/safety.md` and `references/permissions.md` at the applicable stage. Autopilot cannot pre-approve shared-tool writes.
 - **Keep the chat simple.** Full shapes go in the run file; the chat gets a short plain version
   and where the full record is. Everyday words, no UPSCALE jargon, one clear ask. Failures, risks
   and guesses are always said. See `references/chat.md`.
 
-**The orchestrator holds no chunk.** When agents are working in parallel it writes no code. An
-orchestrator that is also implementing cannot referee a collision it created, and will not
-notice a wave going wrong until it comes up for air. It reads diffs as they land, arbitrates,
-and plans the next wave.
+**The orchestrator holds no chunk.** While agents work in parallel it writes no code. It reads
+diffs as they land, arbitrates, and plans the next wave.
 
-**Serial by default, parallel by plan.** Chunks run at the same time only when Split
-proved them independent — disjoint files, no shared contract, independently passing gates, no
-ordering assumption. Parallelism buys wall-clock time; it costs tokens, a dependency graph and
-a join step, and it introduces bugs that appear only where two correct changes meet. See
-`references/parallel.md`.
+**Serial by default, parallel by plan.** Chunks run at the same time only when Split proved them
+independent. Parallelism buys wall-clock time; it costs tokens, a join step, and bugs that appear
+only where two correct changes meet. See `references/parallel.md`.
 
 **Gates are hard.** State the gate and wait for it. No starting the next bit while it is
 discussed. A gate you skipped is rework you have not paid for yet. On autopilot the gate still
@@ -176,21 +166,19 @@ in is how a scoped change becomes a four-week branch with no baseline for the ha
 added. The one exception: a requirement that invalidates the chosen approach is not a new
 run, it is a return to Pick.
 
-**Talk early, terse late.** Understand and Pick are cheap and are where the expensive mistakes
-get caught — take as many rounds as the problem needs. Code, Accept and Launch are where
-brevity pays. Budget the conversation the opposite way round from the instinct.
+**Talk early, terse late.** Understand and Pick are cheap and catch the expensive mistakes — take
+as many rounds as needed. Code, Accept and Launch are where brevity pays.
 
-**Abort is a valid outcome.** At Understand and Split the honest answer may be that the
-ticket is wrong, already fixed, or not worth the cost. Say it and stop. Do not build something
-to avoid an awkward conversation.
+**Abort is a valid outcome.** At Understand and Split the ticket may be wrong, already fixed, or
+not worth the cost. Say it and stop. Do not build something to avoid an awkward conversation.
 
 **A claim is not evidence.** An agent reporting green is making a claim. The gates get re-run
 first-hand, with real numbers, every time. Anything not verified is said plainly rather than
 left to silence.
 
 **Write for a tired reader.** PRs, tickets and design notes in short, plain sentences. No
-idioms. Assume the reader's English is weak and their day is long. A PR description longer
-than one screen has failed.
+idioms. Assume the reader's English is weak and their day is long. A PR description over the
+limits in `references/templates.md` (PR body) has failed.
 
 **Comments only where code cannot speak.** A non-obvious *why*, or a workaround with a ticket
 link. Never restate the code. Never comment code you did not change.
@@ -216,7 +204,7 @@ Read these on entry to the stage that needs them — not up front. The exception
 | File | Read it when |
 |---|---|
 | `references/chat.md` | The start of every run, before the first message to the person. |
-| `references/config.md` | The start of a run, to merge the agent settings; and when the person names a model, effort or count for the implementer or reviewer. |
+| `references/config.md` | The start of a run, to merge the agent settings; and when the person names a model, effort or count for the implementer or reviewer, or sets a skill. |
 | `references/stages.md` | Entering any stage. Tracks, gates, and stage playbooks. |
 | `references/readiness.md` | Before planning at Understand, or for `/upscale-ready`. |
 | `references/safety.md` | On entry and before any external or shared-tool action. |
@@ -227,6 +215,9 @@ Read these on entry to the stage that needs them — not up front. The exception
 | `references/autopilot.md` | The person asks for autopilot, or asks to batch the gates. |
 | `references/parallel.md` | Fanning out read-only agents, building the chunk graph, running a wave of implementers, or choosing a model tier for a chunk. |
 | `references/permissions.md` | At Split, during the permission pre-flight. |
-| `references/evidence.md` | At Accept (capture) and Launch (attach). Any change a user can see. |
+| `references/evidence.md` | Planning the "before" proof (Understand for a bug, Split), capturing it (Accept), the PR description (Launch). |
+| `references/skills.md` | At Understand, after reading the ticket, to match skills; whenever a skill is in use, or the person says "use" or "don't use" one, or sets one. |
 | `references/progress.md` | Start of a run, each gate, a chunk change, or `/upscale-status`. |
+| `references/ticket-sync.md` | Once the ticket is known at Understand, to offer ticket sync; and before each ticket update. |
+| `references/after-pr.md` | Once the PR is open, until it is merged or closed; when the person asks how the PR is. |
 | `references/templates.md` | Opening or updating the run file, writing an implementer brief, a decision-log entry, a PR body, or a follow-up ticket. |

@@ -50,8 +50,14 @@ be evaluated weeks later by `/upscale-check`.
 ## Standing rules for this run
 
 - Agents write the code. **Nothing leaves the machine without the person asking** — no push,
-  no PR, no ticket writes, no deploys.
+  no PR, no ticket writes, no deploys. The two exceptions, each after the person's yes for this
+  run: ticket sync (`references/ticket-sync.md`) and pushing agreed fixes to this PR's branch
+  (`references/after-pr.md`).
+- **Launch ends at the merge.** After the PR opens, look after it until it is merged or closed.
+  Never merge it (`references/after-pr.md`).
 - **A new requirement is a new run.** Do not fold it into this one.
+- At Understand, propose the skills that fit this ticket; the person can say "use <skill>" or
+  "don't use <skill>" at any time (`references/skills.md`).
 - Chunks run one at a time unless Split proved them independent. Where it did,
   `/upscale-wave` dispatches them together and joins them.
 - Never paste file contents into the conversation — cite a path and a line number.

@@ -61,7 +61,7 @@ That's it. The skill loads itself when it is relevant; the commands are availabl
 | `/upscale-status [ticket]` | Show the progress board — stage, what is done, what is left, what needs you; read-only |
 | `/upscale-autopilot <ticket>` | Self-open and log the first four gates, hand back at Accept |
 | `/upscale-preflight` | Clear the permissions the Code stage needs — while leaving the sharp ones prompting |
-| `/upscale-config [implementer\|reviewer <model> <effort> x<count>] [save]` | Show or set the model, effort and number of agents that write and review the code, for this session; `save` keeps them as a personal default |
+| `/upscale-config [implementer\|reviewer <model> <effort> x<count>] [ticket_sync on\|off] [skill <name> for <kind of ticket>] [save]` | Show or set the model, effort and number of agents that write and review the code, ticket sync, and which skill to use for a kind of ticket, for this session; `save` keeps them as a personal default |
 | `/upscale-brief <chunk>` | Write a self-contained implementer brief for one chunk |
 | `/upscale-wave [n]` | Dispatch a wave of independent chunks to several agents, then join and gate them |
 | `/upscale-check <ticket>` | Evaluate — re-run the baseline query and find out if the number moved |
@@ -73,7 +73,7 @@ brief another agent, or ask whether something is ready to ship. It carries stage
 
 `chat.md` · `stages.md` · `readiness.md` · `risk.md` · `safety.md` · `team-profile.md` · `lessons.md` ·
 `metrics.md` · `parallel.md` · `autopilot.md` · `permissions.md` · `evidence.md` · `progress.md` ·
-`templates.md` · `config.md`
+`templates.md` · `config.md` · `ticket-sync.md` · `after-pr.md` · `skills.md`
 
 Each chunk gets a model tier — strong, standard or light — chosen at Split and shown in
 the plan you approve. A cheaper tier never lowers the check. For a session you can instead set
@@ -85,8 +85,22 @@ Optional: `code_style: ponytail` asks for the smallest complete change, using th
 
 At the start, UPSCALE proposes Quick, Standard, or Deep with a one-line reason. A person confirms.
 Quick is for tiny, low-risk fixes with no extra visible behaviour. Standard uses all six stages.
-Deep adds a pre-mortem, second opinion, and flag-guarded rollout. A track can be raised when new
-facts appear; it is never lowered silently.
+Deep adds a pre-mortem, a second code reviewer, and flag-guarded rollout. A track can be raised
+when new facts appear; it is never lowered silently.
+
+## Code review before you try it
+
+Every run ends Code with an independent code review, before you try the change. One reviewer
+agent by default, two for Medium/High risk or Deep, never one that wrote the code. It uses your
+installed code review skill if there is one, or a built-in checklist. Findings are checked and
+fixed in at most two rounds, then shown to you before you approve Code. It never approves
+anything and never replaces the human reviewers on the pull request. Rules in `stages.md`.
+
+## Ticket sync
+
+With one yes per run, UPSCALE keeps the ticket up to date as the work moves: one progress
+comment it edits in place, status moves you agreed, and the PR link. Nothing else on the ticket
+changes without asking. Set it with `/upscale-config ticket_sync on|off`; see `ticket-sync.md`.
 
 ## Use it with Cursor or Codex
 
@@ -100,6 +114,19 @@ Commit a completed copy of `skills/upscale/references/team-profile.md` as
 `.upscale/team-profile.md` in your repo, or ship it in your team skill library. UPSCALE reads the
 profile when present and asks only for details needed by the current stage when it is absent.
 
+## What's new in 2.1
+
+- An independent code review at the end of Code, on every run, before you try the change. It
+  replaces the review that used to come after your test at Accept.
+- Ticket sync: one yes per run keeps the ticket's progress comment, status and PR link up to date.
+- Launch now looks after the PR until it is merged: checks, review comments, conflicts. It never
+  merges. With your yes, it pushes agreed fixes to that PR's branch. See `after-pr.md`.
+- PR descriptions show the result: a before/after table of what was really checked, and
+  screenshots side by side for UI changes. See `evidence.md`.
+- Your team's own skills are used at the step they fit, inside UPSCALE's approvals and safety
+  rules. Say "use <skill>" or "don't use <skill>" at any time, or set one for a kind of ticket
+  with `/upscale-config skill <name> for <kind of ticket>`. See `skills.md`.
+
 ## What's new in 2.0
 
 - A new name, UPSCALE, with clearer step names.
@@ -107,7 +134,7 @@ profile when present and asks only for details needed by the current stage when 
 - Repo and team guidance, cross-tool skill use, and rules for untrusted input and shared writes.
 - Read-only branch/reviewer requirements and separate plain-language ticket and QA handoffs.
 - Traceability from acceptance criteria through chunks to checks; final diff is checked against it.
-- Required second opinions and pre-mortems at the specified risk levels.
+- Required pre-mortems at the specified risk levels.
 - Flag-guarded staged rollout, team lessons, and a per-run cost summary.
 
 ## The six gates
@@ -117,7 +144,7 @@ profile when present and asks only for details needed by the current stage when 
 | **Understand** | person + orchestrator | The problem is agreed, and it carries a number — trailing for a fix, leading for new work |
 | **Pick** | person + orchestrator | One approach chosen and the target metric agreed |
 | **Split** | orchestrator | The plan is approved and the permissions are cleared |
-| **Code** | implementer, chunk by chunk | Every chunk meets its criteria, then the full suite |
+| **Code** | implementer, chunk by chunk | Every chunk meets its criteria, then the full suite, then an independent code review |
 | **Accept** | person, then orchestrator | A human exercised it in a real environment, all gates green from runs you performed yourself |
 | **Launch** | orchestrator | PR with proof, rollout and revert threshold named, follow-up filed with an owner |
 
@@ -169,7 +196,7 @@ So each run keeps a file, updated at every gate:
 
 ```
 PROBLEM · KIND · BASELINE · TARGET · CHOSEN · REJECTED · METHOD · BLAST
-TRACK · READINESS · RISK · REPO RULES · TRACE · PREMORTEM · SECOND OPINION · COST
+TRACK · READINESS · RISK · REPO RULES · TRACE · PREMORTEM · CODE REVIEW · COST
 CHUNKS · GATES · EVIDENCE · ROLLOUT · FOLLOW-UP
 ```
 
@@ -250,7 +277,7 @@ person — the gates exist to be opened by a human.
 | Person | Opens every gate. Decides. Runs the app. |
 | Orchestrator | Owns judgment. Plans, briefs, verifies, argues, lands. |
 | Implementer | Writes code from a brief, in its own context. |
-| Reviewer | Argues against the diff and the plan. |
+| Reviewer | Reviews the finished diff at the end of Code. Never edits, never approves. |
 | Analyst | Pulls the numbers — errors, complaints, funnels, adoption. |
 
 ## Autopilot

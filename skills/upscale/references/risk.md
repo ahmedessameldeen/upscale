@@ -22,9 +22,9 @@ RISK        Low | Medium | High — <short reason>
 
 Mapping:
 
-- **Low:** standard review.
-- **Medium:** code owner review and second-opinion review; flag-guard user-visible changes.
-- **High:** Deep track, pre-mortem, second-opinion review, domain-owner or two human approvals,
+- **Low:** one code reviewer at the end of Code (`stages.md`), and standard human review.
+- **Medium:** two code reviewers and code owner review; flag-guard user-visible changes.
+- **High:** Deep track, pre-mortem, two code reviewers, domain-owner or two human approvals,
   and flag-guarded rollout with staged percentages.
 
 High risk forces Deep. Medium risk cannot use Quick. These checks are minimums; a person may

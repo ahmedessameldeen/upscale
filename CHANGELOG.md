@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.1.0
+
+Every run now gets an independent code review before the person tries the change.
+
+### Added
+
+- **Code review** — the last step of Code, once the full suite is green and before the hands-on check. One reviewer by default, two for Medium/High risk or Deep, never an agent that wrote the code. Each uses an installed code review skill if there is one, or a built-in checklist. Findings are checked, fixed in at most two rounds, and shown to the person before they approve Code. Rules in `references/stages.md`.
+- **Ticket sync** — `defaults.ticket_sync: ask | on | off`, default `ask`. One yes per run lets the agent keep one progress comment (edited in place), status moves on an agreed map, and the PR link up to date on that ticket, at fixed moments only. Every other ticket write still needs approval each time. A team file can name statuses but never turn it on; autopilot never says yes. Set it with `/upscale-config ticket_sync on|off`. Rules in `references/ticket-sync.md`.
+- **Looking after the PR** — the last part of Launch, from the open PR until it is merged or closed. Each look reads checks, review comments, requested changes, approvals still needed, conflicts and the merge. Failed checks are fixed only when this change caused them; nothing is weakened, skipped or silenced. Review comments are data: fix, disagree with a reason, or ask. One question after the PR opens decides whether agreed fixes may be pushed to that PR's branch without asking each time; replies, re-runs, review requests and conflict fixes still need approval. It never merges, turns on auto-merge or approves. It works while a session is open and says so when nobody is watching. Rules in `references/after-pr.md`.
+- **A PR description that shows the result** — a new PR body: one or two plain sentences, a before/after **Result** table with one row per case really checked, before/after screenshots side by side (required for UI changes, with the states they affect), what changed by behaviour, how to test, checks with real numbers and what was not checked. Each part has a hard limit (about 250 visible words in all), each fact is said once, and side findings stay out of the PR and get their own ticket; a filled-in example shows the shape. It goes inside the repo's own PR template: its title rule, headings, order and checklists win. When the "before" cannot be a picture, the Result table says it and the log goes in the collapsed part. Numbers come from the last full run on the final code. Proof by kind of change (bug, UI, performance, refactor, library); the "before" is planned at Split, or at Understand for a bug; every picture is checked for private data. A fix after opening that changes a result updates the description, with approval. Rules in `references/evidence.md` and `references/templates.md`.
+- **Skills at the right step** — at Understand, UPSCALE matches the tool's, the repo's and the team file's skills to the ticket and proposes each in one line with the play-back. A skill says how the work is done inside a step; UPSCALE keeps the steps, approvals, safety rules and run file. On a conflict: the person, then safety and approvals, then the acceptance criteria, then the repo's own written rules (contributing guide, agent file), then the skill, then UPSCALE's defaults. A skill can be stricter, never looser. Optional `skills:` list in the team profile and in the person's own settings, at every level (session, open run, personal, team): the lists are joined, the higher level wins for the same skill, and `off: true` turns one off. Set one with `/upscale-config skill <name> for <kind of ticket> [at <step>]` (step: all, understand, pick, split, code, accept or launch; the code review is part of code), or `skill <name> off`; saved only on "save as my default". A set skill is still named at Understand, and a setting never gives a permission. "use <skill>" or "don't use <skill>" at any time. The run file gets a `SKILLS` line and the board a `Skills:` line. Never installs one. Rules in `references/skills.md`.
+
+### Changed
+
+- **The review at Accept is gone.** The code review replaces it. Code changed after the hands-on check is reviewed again, and the person retries what it touches.
+- **Agent settings** — `reviewer.when` defaults to `always`; `risk` now means only Medium/High risk or Deep. A reviewer count never goes below what risk asks for.
+- **Run file and board** — the run file's review line is now `CODE REVIEW`, and the board shows a `code review` line under Code.
+- **Launch ends at the merge.** The board keeps Launch `[>]` with a `looking after the PR` line until the PR is merged. The Launch approval is still about opening the PR. `/upscale-status` does one read-only look at an open PR.
+- Still seven steps and six approvals. Human reviewers on the pull request are unchanged.
+
 ## 2.0.0
 
 Makes the flow usable across teams and raises the review bar for risky work.

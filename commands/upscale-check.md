@@ -53,7 +53,9 @@ NEXT        close it · reopen at Understand · new pass
 Record COST beside OUTCOME in the run file. Use “not reported” when token or credit data is unavailable; never estimate.
 
 Whatever the result, write it back onto the original ticket and into the run file, and set
-`STATE` to `Evaluate · done`. An unrecorded outcome teaches nobody anything.
+`STATE` to `Evaluate · done`. An unrecorded outcome teaches nobody anything. With ticket sync on
+for this run, the result goes in the progress comment (`references/ticket-sync.md`). Any other
+ticket write, closing a ticket included, needs approval of the exact text (`references/safety.md`).
 
 If the outcome qualifies under `references/lessons.md`, draft a lesson entry.
 

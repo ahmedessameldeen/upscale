@@ -1,6 +1,6 @@
 ---
 name: upscale-status
-description: Show where an UPSCALE run stands — the stage, what is done, what is left, and what needs the person. Read-only.
+description: Show where an UPSCALE run stands — the stage, what is done, what is left, what needs the person, and how its PR is doing. Read-only.
 argument-hint: "[ticket id]"
 ---
 
@@ -25,5 +25,11 @@ no stage, opens no gate, and changes no file or shared tool.
 4. Check the run file against what is visible in the repository, read-only. If they disagree,
    say so and show both. For example: a chunk marked done with no matching change. Do not guess
    which one is right.
+5. If the run has an open PR, do one look, read-only (`references/after-pr.md`): checks, review
+   comments, requested changes, approvals still needed, conflicts, merged or closed. Show it in
+   the `looking after the PR` line and the short "PR status" message. Say whether anything is
+   watching the PR between looks. Fix, push, reply and record nothing; to act on it, continue
+   the run.
 
-A run is unfinished until its Launch gate has opened.
+A run is unfinished until its PR is merged or closed, or, with no PR, until its Launch gate has
+opened.

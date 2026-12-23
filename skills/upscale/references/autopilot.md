@@ -47,14 +47,16 @@ deletion, release or signing · blast radius is HIGH or CRITICAL.
 
 **About the work**
 A chunk fails twice — a wrong plan does not improve by being retried harder · a finding is
-still contested after two rounds · the change reaches into a submodule or generated code ·
+still contested after two rounds · a code review must-fix is still open after two rounds · the change reaches into a submodule or generated code ·
 permissions are needed that the pre-flight did not anticipate · a high-risk chunk, or one that
 failed its check, needs a model choice (`config.md`).
 
 **Always**
 Anything that leaves the machine: push, pull request, ticket writes, deploys, messages.
 Autopilot never pre-approves shared-tool writes; each write needs the exact text shown and the
-person’s approval.
+person’s approval. The two exceptions, ticket sync (`ticket-sync.md`) and pushing agreed fixes
+to the PR (`after-pr.md`), run only if this run has the person's own yes. Autopilot never says
+yes to either. After the PR opens, a hard stop stays a hard stop.
 
 ## The decision log
 
@@ -74,7 +76,9 @@ UNDO        how to reverse this if you disagree
 
 Entries go into the run file in full, not only into the conversation. A decision log that
 disappears with the session cannot be reviewed, which defeats the point of logging it. At the
-handover, the chat gets one plain line per decision (`chat.md`) and names the file.
+handover, the chat gets one plain line per decision (`chat.md`) and names the file. It also gives
+the code review result: on autopilot this is where the person sees it, before trying the change
+(`stages.md`).
 
 ## When to use it
 
