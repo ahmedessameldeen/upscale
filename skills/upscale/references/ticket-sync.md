@@ -17,7 +17,9 @@ list still needs approval each time.
 | `off` | No sync. Every ticket write needs approval each time. |
 
 - The answer is per run. Write it in the run file's `TICKET SYNC` line (`templates.md`): who said
-  yes, when, and the agreed status map. A resumed run keeps it. A new run asks again.
+  yes, when, and the agreed status map. A resumed run keeps it only for the same person; anyone
+  else is asked again. A new run asks again, unless `on` is set in the personal file or this
+  session.
 - "Stop syncing", at any time, turns it off at once. Record it. Nothing already posted is deleted.
 - `/upscale-config ticket_sync on|off` sets it for this session (`config.md`).
 
@@ -35,7 +37,7 @@ One short message. It shows the exact first comment and every status move.
 I can keep TICKET-123 up to date while I work, so you do not have to approve each small update.
 One yes for this run lets me:
 - post one progress comment, then edit that same comment as the work moves
-- move the status: you agree my reading of the ticket → In progress,
+- move the status: step 1 approved → In progress,
   PR opened → In review, PR merged → Ready for QA
 - add the PR link to the ticket
 Nothing else. Other comments, other fields and other tickets still need your yes each time.
@@ -51,8 +53,8 @@ With `on` already set, send the same message without the question, so the person
 On the ticket this run works on, and on no other:
 
 1. **One progress comment.** Created once, then edited in place. Never a new comment per step.
-   If the tool cannot edit comments, post only three times: plan approved (Split), PR opened, and
-   done (PR merged, when a look sees it: `after-pr.md`).
+   If the tool cannot edit comments, post only at: plan approved (Split), PR opened, merged (when
+   a look sees it: `after-pr.md`), closed without a merge, and the Evaluate result.
 2. **Status moves** along the agreed map.
 3. **Adding the PR link.**
 
@@ -80,7 +82,7 @@ Only at these moments. Not per chunk, not per message, not per fix pushed to the
 | Evaluate result (`/upscale-check`) | yes | no |
 | Blocked, or back a step | yes, say what and why | no |
 
-On Quick, the combined gate counts as Understand and Split approved.
+On Quick, the combined gate counts as Understand and Split approved. There is no Code update.
 
 ## The status map
 

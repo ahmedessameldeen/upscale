@@ -6,7 +6,7 @@ A mode for when the approving is the slow part, not the deciding.
 takes its own recommended option, and keeps going — then hands back with a record of every
 decision it made for you.
 
-It does not remove the gates. It **batches** them: one review at the handover instead of five
+It does not remove the gates. It **batches** them: one review at the handover instead of several
 conversations spread across a day. The quality bar does not move — every gate command still
 runs, every diff still gets read, every finding still gets argued.
 
@@ -77,8 +77,8 @@ UNDO        how to reverse this if you disagree
 Entries go into the run file in full, not only into the conversation. A decision log that
 disappears with the session cannot be reviewed, which defeats the point of logging it. At the
 handover, the chat gets one plain line per decision (`chat.md`) and names the file. It also gives
-the code review result: on autopilot this is where the person sees it, before trying the change
-(`stages.md`).
+the code review result and how to open the full diff: on autopilot this is where the person sees
+the result and reads the diff, before trying the change (`stages.md`).
 
 ## When to use it
 

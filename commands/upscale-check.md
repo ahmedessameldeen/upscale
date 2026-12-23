@@ -16,8 +16,9 @@ data.
 Load the `upscale` skill and read `references/metrics.md`.
 
 1. **Find the baseline.** Read the run file — metric, exact query, value, date, version were
-   recorded at Understand. If there is no run file and no recorded query, say so plainly: this
-   check cannot be completed, and that is a finding about the process, not about the fix.
+   recorded at Understand. No run file: the follow-up ticket carries the same query, so use it.
+   If neither has a recorded query, say so plainly: this check cannot be completed, and that is
+   a finding about the process, not about the fix.
 2. **Check the timing first.** Has the release reached real adoption? Most crash tools report
    version adoption — use that as the trigger rather than a guessed date. Comparing too early
    produces a confident wrong answer. If it is too early, say when to come back.

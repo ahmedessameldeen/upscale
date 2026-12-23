@@ -31,5 +31,4 @@ no stage, opens no gate, and changes no file or shared tool.
    watching the PR between looks. Fix, push, reply and record nothing; to act on it, continue
    the run.
 
-A run is unfinished until its PR is merged or closed, or, with no PR, until its Launch gate has
-opened.
+A run is unfinished until its PR is merged or closed, or it was stopped or aborted.

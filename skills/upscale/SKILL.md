@@ -37,6 +37,23 @@ Never run two stages in one turn, except Quick's single gate. Never state a gate
 **The run file is what makes Evaluate possible.** Write what each stage produces into it at every
 gate and whenever a chunk changes state. The conversation will not survive until the follow-up.
 
+## Starting a run
+
+`/upscale <ticket> [quick|standard|deep]` lands here. The text after it is the work and, if given,
+the track. Nothing given: ask what the work is. If another UPSCALE command loaded this skill
+(`/upscale-status`, `/upscale-config`, ...), follow that command. Do not start a run.
+
+1. Read `references/stages.md` (Tracks and Understand only), `progress.md`, `chat.md`,
+   `config.md` and `templates.md`.
+2. Merge the settings (`config.md`).
+3. If a run file exists for this ticket, resume it. Otherwise create it: `STATE` "Understand ·
+   in progress", `TRACK` "not confirmed yet".
+4. Show the start guide, the settings table once (not a gate) and the first board.
+5. Propose the track: a given one with a one-line reason; otherwise start from `defaults.size`,
+   raised if risk needs it. With `defaults.autopilot` on, offer autopilot at the same time. The
+   person confirms both.
+6. Run readiness before planning.
+
 ## Show progress
 
 The person must always see where the run is. Show the board from `references/progress.md` when a stage
@@ -72,7 +89,7 @@ protect cost days. The path back from Evaluate is not a failure; it is the check
 At the start, propose Quick, Standard, or Deep with one line of reason; the person confirms.
 Raise a track when facts require it and re-gate. Never lower it silently. See `stages.md`.
 
-- **Quick:** tiny, Low-risk, about one file / a few dozen lines, no extra visible behaviour.
+- **Quick:** tiny, Low-risk, about one file / a few dozen lines, no new behaviour (a text or colour fix is fine).
   Problem, approach, and plan share one short message and one gate; then Code, human Accept, and Launch.
 - **Standard:** the six stages and gates below.
 - **Deep:** six stages, pre-mortem, two code reviewers, High risk or raised by the person, and flag-guarded rollout by default.
@@ -97,9 +114,9 @@ session, as `/upscale-config` does (`references/config.md`).
 | **Understand** | The agent played the ticket back in its own words and the person agreed it. The problem statement carries a baseline number — or a reasoned "none available". |
 | **Pick** | One approach chosen and the target metric agreed. The rejected options are recorded too. |
 | **Split** | The plan is approved and the permissions are cleared. |
-| **Code** | Every chunk green against its own criteria, every wave joined and its gate green, then the full suite. Then an independent code review, every track: no must-fix open, and the person saw the result. See Code review in `stages.md`. |
+| **Code** | Every chunk green against its own criteria, every wave joined and its gate green, then the full suite. Then an independent code review, every track: no must-fix open, and the person saw the result and has read the diff. See Code review in `stages.md`. |
 | **Accept** | A human exercised it in a real environment, and every gate is green with numbers from runs you performed yourself. |
-| **Launch** | PR open with proof attached, linked to the ticket, review requirements met, and rollout named when needed. File a follow-up when a metric exists. |
+| **Launch** | PR open with proof attached, linked to the ticket, the approvals it needs are named, and rollout named when needed. File a follow-up when a metric exists. |
 
 Evaluate has no gate. It is a check, run weeks later with `/upscale-check`.
 
@@ -124,7 +141,7 @@ must never collapse into another is the person — the gates exist to be opened 
   logins for reads; get approval for each specific write.
 - Show exact text and get approval each time before shared-tool writes. No force-push, protected
   or base-branch push, or changes to CI, branch rules, or repository settings. Never merge, auto-merge or approve a PR.
-- **Two exceptions, each after the person's yes for this run:** ticket sync, one progress comment, status moves on the agreed map and the PR link on this ticket only (`references/ticket-sync.md`); and pushing agreed fixes to this PR's own branch (`references/after-pr.md`). Nothing else.
+- **Two exceptions, each after the person's own yes:** ticket sync, one progress comment, status moves on the agreed map and the PR link on this ticket only, per run (`references/ticket-sync.md`); and pushing agreed fixes to a PR's own branch, per PR (`references/after-pr.md`). Nothing else.
 - Read `references/safety.md` and `references/permissions.md` at the applicable stage. Autopilot cannot pre-approve shared-tool writes.
 - **Keep the chat simple.** Full shapes go in the run file; the chat gets a short plain version
   and where the full record is. Everyday words, no UPSCALE jargon, one clear ask. Failures, risks

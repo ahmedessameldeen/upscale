@@ -1,7 +1,7 @@
 ---
 name: upscale-config
 description: Show or change which model, effort and number of agents write the code and review it, for this session first. Also turns ticket sync on or off and sets which skill to use for a kind of ticket. Optionally save them as a personal default.
-argument-hint: "[implementer|reviewer <model> <effort> x<count>] [ticket_sync on|off] [skill <name> for <kind of ticket> [at <step>] | skill <name> off] [save]"
+argument-hint: "[implementer|reviewer <model> <effort> x<count>] [ticket_sync on|off] [code_style none|ponytail] [skill <name> for <kind of ticket> [at <step>] | skill <name> off] [save] [reset]"
 ---
 
 # /upscale-config
@@ -36,9 +36,9 @@ orchestrator is this session and is not changed here. Everything shown to the pe
 
 ## Rules for this command
 
-- The reviewer settings are for the code review at the end of Code (`references/stages.md`).
-  `when risk` limits it to Medium/High risk and Deep. A count below what risk asks for is not
-  applied; say so.
+- The reviewer settings are for the code review at the end of Code (`references/stages.md`). It
+  runs on every run and cannot be turned off. A count below what risk asks for is not applied;
+  say so.
 - If a run is open, write the change to the `CONFIG` line of its run file and say in one line what
   changed and from when. It applies to agents started from then on; running agents finish as they
   are. It re-opens no gate.

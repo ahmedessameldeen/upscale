@@ -13,7 +13,7 @@ new facts appear; state why and re-gate. Never lower it silently.
 
 | Track | Use | Gates |
 |---|---|---|
-| **Quick** | Tiny, Low-risk work: roughly one file / a few dozen lines, with no extra user-visible behaviour. | One short message combines problem, approach, and plan for one gate; then Code with its code review, a human Accept (which may be light), and Launch. No commit, push, PR, or ticket write without the person. |
+| **Quick** | Tiny, Low-risk work: roughly one file / a few dozen lines, with no new behaviour (a text or colour fix is fine). | One short message combines problem, approach, and plan for one gate; then Code with its code review, a human Accept (which may be light), and Launch. No commit, push, PR, or ticket write without the person. |
 | **Standard** | Normal work. | The six stages below. |
 | **Deep** | High risk, or raised by the person. | Six stages plus required pre-mortem, two code reviewers, and flag-guarded rollout by default. The checks are the same. |
 
@@ -22,7 +22,7 @@ risk cannot be Quick. Quick is allowed only when all its conditions hold.
 
 ## Quick
 
-Quick is for tiny, Low-risk work with no extra visible behaviour. It keeps the readiness check,
+Quick is for tiny, Low-risk work with no new behaviour (a text or colour fix is fine). It keeps the readiness check,
 risk score, short run file, `THIS PR WILL NEED` block, and a human check at Accept. Do not run
 separate Understand, Pick, or Split gates. Combine them in one gate message with these
 points. With ponytail on (`config.md`), first ask "does this already exist in the repo?" before
@@ -45,6 +45,11 @@ Write the short run file with its track, readiness, problem, baseline, risk, app
 check, PR needs, and gates. Quick has no TRACE table; record one acceptance line instead. Skip
 the pre-mortem. The code review still runs, with one reviewer. File no follow-up unless a metric
 exists. Ticket sync, if on: the combined gate counts as Understand and Split approved.
+
+Quick has no separate Code approval. During Code, run the touched module's tests; the code review
+runs on that. Run the full suite once, after the review's fixes and before Accept. The review
+result and how to open the diff are shown with the Accept request, and the person reads the diff
+before accepting.
 
 ---
 
@@ -96,7 +101,8 @@ On Quick, the play-back is short (WHAT and DONE WHEN at least) and sits in the c
 - For a bug, plan the "before" proof now, while it can still be reproduced (`evidence.md`).
 - Once the ticket is known and the person can write to it, offer ticket sync once (`ticket-sync.md`).
 - **Get the number.** How many people hit this, how often, since when, on what versions.
-  Record the metric, the *exact query*, the value, the date and the release.
+  Record the metric, the *exact query*, the value, the date and the release. A query that may
+  cost money: `safety.md`.
 - Which number depends on what kind of work this is:
 
 ```
@@ -182,6 +188,9 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
   required status checks, signed-commit rules, PR template, and branch naming from CONTRIBUTING or
   recent history. If a call is not permitted, say so and continue with what is known. Record the
   `THIS PR WILL NEED` block from `templates.md`.
+- If signed commits are required, check now that this machine can sign (a signing key is set for
+  the repo). If not, tell the person before Code starts, not at the push. Never change their git
+  settings.
 - Impact first — who calls this, what breaks. High risk goes to the person *before* anything
   is dispatched.
 - Read the neighbouring code: how siblings wire dependencies, name things, and write their
@@ -202,13 +211,19 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
   `parallel.md`.
 - **Permission pre-flight** (see `permissions.md`), so the Code stage runs without stopping.
 - Decide now what the PR will show, by kind of change, and capture the "before" before any
-  code changes (`evidence.md`). Write the design doc.
+  code changes (`evidence.md`).
 - End with the TRACE table: each acceptance criterion maps to chunk(s) and a test or manual
   check. A criterion without both blocks the gate. Question any chunk with no criterion as scope
   creep or a missing criterion.
 
 **Blast radius.** Also record the risk level from `risk.md`. High requires Deep. Name a domain
 owner or two human approvals for High risk.
+
+**More than one repo.** One run file, in the repo where the run started. Each chunk names its
+repo. Each PR gets its own `THIS PR WILL NEED` block and `PR STATUS` line. A contract between
+repos is its own chunk and lands first. Launch names the merge and release order. The side that
+depends on the other stays behind a flag, or waits, until the other is live. The push yes is
+asked per PR (`after-pr.md`).
 
 **The cause is elsewhere.** The most common discovery at this stage is that the problem is not
 where the ticket said it was. That is a return to **Understand**, not a quiet rewrite of the
@@ -226,6 +241,8 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
 **Driven by:** implementer, chunk by chunk
 
+- First create the work branch from the agreed base, named by the repo's rule (`THIS PR WILL
+  NEED`).
 - One chunk per brief, and the brief is self-contained — assume no memory of the repo. Use the
   brief template in `templates.md`.
 - **Serial by default; parallel by plan.** Where the graph proved chunks independent, dispatch
@@ -266,8 +283,10 @@ to the person with both positions, and nothing lands.
 
 ### Code review — the last step of Code
 
-It runs once every chunk and wave is joined and the full suite is green, before the person tries
-the change. It is part of Code, not a new stage or approval. Every track gets it, Quick too.
+It runs once every chunk and wave is joined and the full suite is green (Quick: see Quick), before
+the person tries the change. It is part of Code, not a new stage or approval. Every track gets it,
+Quick too. It runs on this machine before the PR exists, posts nothing to the PR, and replaces
+neither the repo's own review bot nor the people who review.
 
 - **Who.** 1 reviewer; 2 for Medium/High risk or Deep. Each is an independent agent, never one
   that wrote the code. Strong model, high effort, unless `config.md` says otherwise. Two
@@ -296,8 +315,9 @@ the change. It is part of Code, not a new stage or approval. Every track gets it
   only. At most 2 rounds. A must-fix still open after that goes to the person with both
   positions, and Code cannot be approved.
 - **Show it.** Before the person approves Code, say in plain words (`chat.md`): what was found,
-  fixed, declined and why, still open, and who reviewed with which skill. The full record goes
-  in the run file as `CODE REVIEW` (`templates.md`).
+  fixed, declined and why, still open, and who reviewed with which skill. Also show how to open
+  the full diff, and ask the person to read it before approving Code: the author answers for
+  every line that is pushed. The full record goes in the run file as `CODE REVIEW` (`templates.md`).
 - **Code changed after the person's hands-on check:** review that change the same way, run the
   suite again, and ask the person to retry what it touches.
 
@@ -306,9 +326,9 @@ request.
 
 > **GATE — Code**
 > Every chunk green against its own criteria, every wave joined and its gate green, then the
-> full suite. The code review is done, no must-fix is open, and the person saw its result. Two
-> failures on one chunk means the plan was wrong — go back to Split, do not grind, and do not
-> let the rest of the wave proceed because it happens to be finished.
+> full suite. The code review is done, no must-fix is open, and the person saw its result and has
+> read the diff. Two failures on one chunk means the plan was wrong — go back to Split, do not
+> grind, and do not let the rest of the wave proceed because it happens to be finished.
 
 Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
@@ -374,8 +394,10 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
   `THIS PR WILL NEED` block and confirm it against the actual diff.
 - Re-check the final diff against TRACE before the Launch gate. Flag every untraceable change to
   the person.
-- Post the ticket summary and QA test-steps comment drafted at Accept, after approval of each exact
-  text.
+- **Ask once.** One message with every exact text to approve: the PR text and pictures, the
+  ticket summary and QA steps drafted at Accept, the follow-up ticket. Then one question; the
+  person may approve all or some. Say if the PR opens as a draft or ready: follow the repo's
+  habit; not clear, ask. Some checks do not run on a draft.
 - **Findings first, PR second.** Say what the diff contains and what was left out, before
   creating anything. With ponytail on, include its `shortcut:` list (`config.md`).
 - Stage files by name, never a bare add-all. Commit and push only when the person asks. Shared-
@@ -399,8 +421,8 @@ The revert threshold is not the failure condition agreed at Pick. The failure co
   rather than a date. Without it Evaluate never happens.
 
 > **GATE — Launch**
-> PR open with proof attached, linked to the ticket, review requirements met, and rollout named
-> when needed. File a follow-up with an owner and trigger when a metric exists.
+> PR open with proof attached, linked to the ticket, the approvals it needs are named, and rollout
+> named when needed. File a follow-up with an owner and trigger when a metric exists.
 
 Ticket sync, if on: update the ticket when the PR is opened, and again when a look sees it
 merged (`ticket-sync.md`).

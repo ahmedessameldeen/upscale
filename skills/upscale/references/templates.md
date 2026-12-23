@@ -42,7 +42,7 @@ PREMORTEM   stories · likelihood · detection · strongest story → check + WA
 BLAST       LOW | MEDIUM | HIGH | CRITICAL
 CHUNKS      files · tier · dependencies · gate · criteria · state
 TRACE       acceptance criterion → chunk(s) → test/manual check
-REPO RULES  THIS PR WILL NEED block below
+REPO RULES  THIS PR WILL NEED block below, one per PR
 PERMISSIONS tools with write access · network · secret names only · pre-flight result
 WAVES       chunks together · join order · wave gates · collisions
 GATES       which opened · when · by whom · autopilot reason
@@ -51,7 +51,7 @@ ROLLOUT     flag · staged exposure · kill switch · owner · cleanup ticket/re
 FOLLOW-UP   ticket id · owner · trigger
 PR STATUS   link · last look · checks · comments: fixed, disagreed, asked, open · approvals still
             needed · conflicts · open | merged | closed and why · push fixes: yes (who, when) |
-            ask each time · watched by <tool> | not watched (`after-pr.md`)
+            ask each time · watched by <tool> | not watched · one per PR (`after-pr.md`)
 COST        track · risk · stage wall time · gate wait · agents/models · rework rounds · reported tokens/credits or “not reported”
 ```
 
@@ -59,9 +59,17 @@ Three things fall out of it for free: a run survives a lost session, a second pe
 can pick it up without re-deriving anything, and `/upscale-check` becomes a re-run of a recorded
 query instead of an archaeology exercise.
 
-The location is negotiable — a scratch directory, a gist, a ticket comment all work, and a
+The location is negotiable, as long as it stays private: a scratch directory works, and a
 dotfile in the source tree is only one option. The existence is not negotiable. If the run file
 is not being written, the flow is a conversation, not a process.
+
+The run file can hold ticket details, so it is not committed unless the team decides so. If
+`.upscale/` is not ignored, offer to add these two lines to `.git/info/exclude` (local, does not
+affect the team): `.upscale/*` and `!.upscale/team-profile.md`. Never stage a run file.
+
+To hand a run over, send the run file. The colleague puts it in their `.upscale/` and runs
+`/upscale <ticket>`. The yes for ticket sync or pushing is asked again (`ticket-sync.md`,
+`after-pr.md`).
 
 ---
 

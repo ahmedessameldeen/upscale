@@ -39,13 +39,6 @@ enforced by nothing but good manners.
 
 ## Output shape
 
-Write this into the run file. In chat, say in plain words what is new, what still asks first,
-and what an approval allows (`references/chat.md`).
-
-```
-ALREADY CLEARED   what the project settings already cover
-NEW THIS TASK     the specific additions this plan needs, in general form
-SECOND SURFACE    what the delegated implementer needs, separately
-LEFT PROMPTING    push · PR open/merge · force-push · deletes · deploy · secrets
-WILDCARD AUDIT    any broad pattern found, and what it silently allows
-```
+Write the shape from `references/permissions.md` ("Pre-flight output shape") into the run file.
+In chat, say in plain words what is new, what still asks first, and what an approval allows
+(`references/chat.md`).

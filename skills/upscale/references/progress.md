@@ -77,7 +77,8 @@ as they are; everything else follows `chat.md`.
 - A chunk is `[x]` only after the orchestrator ran its check. An implementer saying "done" is
   not `[x]`.
 - `code review` is the last line under Code, on every track. It is `[x]` only when no must-fix
-  is open and the person saw the result (`stages.md`).
+  is open and the person saw the result (`stages.md`). Reading the diff belongs to the Code
+  approval, not to this line.
 - On autopilot, write "approved by autopilot", never "you approved".
 - After Launch, put the follow-up's condition on the Evaluate line. Evaluate is `[x]` only after
   `/upscale-check` recorded a result.
@@ -111,7 +112,7 @@ know the flow.
 ```
 Seven steps: understand the ticket, pick a way to do it, split it into pieces, code them,
 you try it and accept it, launch it, then evaluate it. I stop after each of the first six
-and wait for your yes. Evaluate comes weeks after release: /upscale-check shows if it
+(a tiny fix: only three stops) and wait for your yes. Evaluate comes weeks after release: /upscale-check shows if it
 really worked.
 Nothing leaves your machine without you.
 You can say:

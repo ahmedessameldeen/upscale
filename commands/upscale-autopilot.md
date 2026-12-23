@@ -13,7 +13,7 @@ Run this work on autopilot: $ARGUMENTS
 It opens the gates it can defend on its own, takes its own recommended option, and keeps
 going — then hands back with a record of every decision it made.
 
-It does **not** remove the gates. It batches them: one review at the handover instead of five
+It does **not** remove the gates. It batches them: one review at the handover instead of several
 conversations spread across a day. Every gate command still runs, every diff still gets read,
 every finding still gets argued.
 
@@ -36,27 +36,9 @@ every finding still gets argued.
 
 ## Hard stops — announce and wait
 
-When one of these fires, say which one, state what you would have chosen, and stop:
-
-- No baseline number and the change alters behaviour
-- The evidence contradicts the ticket
-- An abort condition fires — already fixed, not worth the cost, another system's problem
-- Two approaches score within a hair of each other
-- The change is one-way: a migration, a stored format, data already on people's devices
-- It touches auth, payments, personal data, deletion, release or signing
-- Blast radius is HIGH or CRITICAL
-- A chunk fails twice
-- A finding is still contested after two rounds
-- The change reaches into a submodule or generated code
-- Permissions are needed that the pre-flight did not anticipate
-- A high-risk chunk, or one that failed its check, needs a model choice (`references/config.md`)
-- Two chunks in a wave turn out to share a file, a contract or an ordering assumption
-- A wave gate fails though every chunk passed alone, and one pass does not explain it
-- Two chunks changed the same behaviour in different directions
-- Anything that leaves the machine: push, PR, ticket writes, deploys, messages. The two
-  exceptions, ticket sync (`references/ticket-sync.md`) and pushing agreed fixes to the PR
-  (`references/after-pr.md`), run only if the person said yes for this run; autopilot never says
-  yes to either. After the PR opens, a hard stop stays a hard stop
+The full list is in `references/autopilot.md` ("Hard stops") and, for waves,
+`references/parallel.md` ("Hard stops — parallel-specific"). Both apply. When one fires, say
+which one, state what you would have chosen, and stop.
 
 If hard stops are firing often, the task was not routine and this was the wrong mode. Say that
 plainly.

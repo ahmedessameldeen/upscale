@@ -32,7 +32,7 @@ pr:
   template: <path or none>
 agents:                       # optional, names only; see config.md for what each field does
   implementer: { model: <name>, effort: <low|medium|high>, count: 2, via: <subagent | tool name> }
-  reviewer:    { model: <name>, effort: <low|medium|high>, count: 1, via: <subagent | tool name>, when: always }   # always | risk
+  reviewer:    { model: <name>, effort: <low|medium|high>, count: 1, via: <subagent | tool name> }
   tiers:                       # optional; per-piece choice instead of one implementer model
     strong:   { model: <name>, effort: high }
     standard: { model: <name>, effort: medium }
@@ -44,6 +44,7 @@ defaults:
   code_style: none             # none | ponytail
   ticket_sync: ask             # read as ask even if set to on here; only the person says yes
 lessons_file: <path; default docs/upscale-lessons.md>
+run_files: <path; default .upscale/>
 skills:                         # optional; skills to use at a step (skills.md)
   - use: <skill name>
     when: <kind of ticket, label or path>

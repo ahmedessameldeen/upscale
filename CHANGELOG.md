@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.1
+
+### Fixed
+
+- **Commands loaded the wrong file, so the rules were not read.** The skill and the `/upscale` command had the same name. The command file is gone; the skill itself is `/upscale`, and its new "Starting a run" section holds the start order.
+- **The person reads the diff** before approving Code, and after each fix pushed to the PR.
+- **The code review cannot be switched off.** `reviewer.when` is removed.
+- **More than one repo:** one run file, one `THIS PR WILL NEED` block and `PR STATUS` line per PR, and the push yes is asked per PR.
+- **Launch asks once**, with every exact text in one message, and says if the PR opens as a draft.
+- Readiness has a "not needed" state and clear rules for each verdict. Risk says how the factors make a level.
+- Quick allows a text or colour fix, and its approvals and test runs are spelled out.
+- Signing is checked at Split, the work branch is created at Code, and run files stay out of commits.
+- A yes for ticket sync or pushing belongs to the person who gave it.
+- Smaller fixes: cost warnings, review bot comments, the pre-flight shape, ticket sync without comment edits, and `/upscale-config` hints.
+
 ## 2.1.0
 
 Every run now gets an independent code review before the person tries the change.

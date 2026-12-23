@@ -55,7 +55,7 @@ That's it. The skill loads itself when it is relevant; the commands are availabl
 
 | Command | What it does |
 |---|---|
-| `/upscale <ticket> [quick\|standard\|deep]` | Propose a track, then run the flow from the beginning, stopping at every gate |
+| `/upscale <ticket> [quick\|standard\|deep]` | Propose a track, then run the flow from the beginning, stopping at every gate. This is the skill itself |
 | `/upscale-stage <name> [track]` | Enter mid-flow at a named stage, for work already in progress |
 | `/upscale-ready <ticket>` | Check whether a ticket is ready; does not start planning |
 | `/upscale-status [ticket]` | Show the progress board — stage, what is done, what is left, what needs you; read-only |
@@ -84,7 +84,7 @@ Optional: `code_style: ponytail` asks for the smallest complete change, using th
 ## Tracks
 
 At the start, UPSCALE proposes Quick, Standard, or Deep with a one-line reason. A person confirms.
-Quick is for tiny, low-risk fixes with no extra visible behaviour. Standard uses all six stages.
+Quick is for tiny, low-risk fixes with no new behaviour (a text or colour fix is fine). Standard uses all six stages.
 Deep adds a pre-mortem, a second code reviewer, and flag-guarded rollout. A track can be raised
 when new facts appear; it is never lowered silently.
 
@@ -93,7 +93,7 @@ when new facts appear; it is never lowered silently.
 Every run ends Code with an independent code review, before you try the change. One reviewer
 agent by default, two for Medium/High risk or Deep, never one that wrote the code. It uses your
 installed code review skill if there is one, or a built-in checklist. Findings are checked and
-fixed in at most two rounds, then shown to you before you approve Code. It never approves
+fixed in at most two rounds, then shown to you with the diff to read before you approve Code. It never approves
 anything and never replaces the human reviewers on the pull request. Rules in `stages.md`.
 
 ## Ticket sync

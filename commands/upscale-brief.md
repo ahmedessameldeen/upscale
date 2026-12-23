@@ -27,8 +27,8 @@ question "shall I proceed?". Split was the planning; the brief is the approval.
 
 Load the `upscale` skill and read `references/templates.md` for the brief shape.
 
-1. One chunk per brief. Three files or fewer. Riskiest chunk first, and alone if it defines a
-   contract other chunks depend on.
+1. One chunk per brief. Three files or fewer. Riskiest chunk first and alone; a chunk that
+   defines a contract also runs alone.
 2. Self-contained — assume no memory of the repo.
 3. Cite conventions by `path:line`; do not paste whole files. Cheap for you, cheap for them.
 4. Dial effort per chunk, not per task: use the model and effort set in `references/config.md`;

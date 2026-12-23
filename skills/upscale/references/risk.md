@@ -20,7 +20,10 @@ FLAG        <reason>
 RISK        Low | Medium | High — <short reason>
 ```
 
-Mapping:
+Mapping. First the level: **High** = touches money, login or session, personal data, or stored
+data and migrations. **Medium** = another sensitive area, or several screens, modules or teams.
+**Low** = none of these. In doubt, take the higher one. "Cannot be turned off without a release"
+alone does not raise a small, Low change. Then what each level adds:
 
 - **Low:** one code reviewer at the end of Code (`stages.md`), and standard human review.
 - **Medium:** two code reviewers and code owner review; flag-guard user-visible changes.

@@ -6,7 +6,7 @@ setting: it is the session the person opened. Saving defaults is secondary.
 ```yaml
 agents:
   implementer: { model: <name>, effort: <low|medium|high>, count: 2, via: <subagent | tool name> }
-  reviewer:    { model: <name>, effort: <low|medium|high>, count: 1, via: <subagent | tool name>, when: always }   # always | risk
+  reviewer:    { model: <name>, effort: <low|medium|high>, count: 1, via: <subagent | tool name> }
   tiers:                       # optional; per-piece choice instead of one implementer model
     strong:   { model: <name>, effort: high }
     standard: { model: <name>, effort: medium }
@@ -31,10 +31,9 @@ Every field is optional. With no config, UPSCALE works as before.
 | Field | Meaning |
 |---|---|
 | `implementer.count` | The most chunks built at the same time, 1 to 4. A ceiling: chunks still run together only if `parallel.md` proves them independent. Say "up to 2". |
-| `reviewer` | Who does the code review at the end of Code (`stages.md`). Not set: a strong model at high effort. |
+| `reviewer` | Who does the code review at the end of Code (`stages.md`). It runs on every run and cannot be turned off. Not set: a strong model at high effort. |
 | `reviewer.count` | Reviewers, 1 to 3. Not set: 1, or 2 for Medium/High risk or Deep. Never fewer than risk asks for. Each works alone. The orchestrator merges the findings and drops duplicates. |
 | `via` | `subagent` is a helper started by this session. Anything else names an installed tool. |
-| `when` | `always` (default) runs the code review on every run. `risk` runs it only for Medium/High risk or Deep. There is no "never". |
 | `defaults.size` | The track proposed at the start. The person still confirms it. |
 | `defaults.autopilot` | `on` offers autopilot at the start. The person still agrees the play-back and track. Hard stops stay. |
 | `defaults.chat` | `detailed` shows more of the record in chat. Failures, risks and guesses are always said. |
@@ -84,6 +83,9 @@ At the start of a run, show one short table and "say 'change' to edit". It is no
 words (`chat.md`). The orchestrator is "this session", with a model name only if the agent really
 knows it; to change it, the person switches model in their tool.
 
+An example. The names in it are not defaults: with nothing set, the model and effort cells read
+"chosen by the agent".
+
 | Role | Model | Effort | Count |
 |---|---|---|---|
 | Plans and checks | this session | | |
@@ -118,7 +120,7 @@ so. Ask once before first using a tool that only it names. It may hold status na
 ```yaml
 agents:
   implementer: { model: small-model, effort: medium, count: 2, via: subagent }
-  reviewer:    { model: big-model, effort: high, via: subagent, when: always }
+  reviewer:    { model: big-model, effort: high, via: subagent }
 defaults:
   size: ask
   autopilot: off

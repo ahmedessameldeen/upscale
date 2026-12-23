@@ -62,4 +62,5 @@ LEFT PROMPTING    the sharp ones, named, so nobody is surprised
 WRITE ACCESS      tools and scopes available in this run
 NETWORK           available | restricted | none
 SECRET NAMES      names only; never values
+WILDCARD AUDIT    any broad pattern found, and what it silently allows
 ```
