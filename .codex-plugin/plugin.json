@@ -1,6 +1,6 @@
 {
   "name": "upscale-flow",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "skills": "./skills/",
   "description": "A working agreement for shipping software with agents. Seven steps — Understand, Pick, Split, Code, Accept, Launch, Evaluate — with the first six ending at a gate a person opens. A fix is finished when the number moves, not when it merges.",
   "author": {

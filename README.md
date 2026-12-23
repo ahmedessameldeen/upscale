@@ -65,6 +65,7 @@ That's it. The skill loads itself when it is relevant; the commands are availabl
 | `/upscale-brief <chunk>` | Write a self-contained implementer brief for one chunk |
 | `/upscale-wave [n]` | Dispatch a wave of independent chunks to several agents, then join and gate them |
 | `/upscale-check <ticket>` | Evaluate — re-run the baseline query and find out if the number moved |
+| `/upscale-feedback [what should be better]` | Draft feedback on UPSCALE itself and, after your yes, file it as an issue in this repo |
 
 ### Skill
 
@@ -73,7 +74,7 @@ brief another agent, or ask whether something is ready to ship. It carries stage
 
 `chat.md` · `stages.md` · `readiness.md` · `risk.md` · `safety.md` · `team-profile.md` · `lessons.md` ·
 `metrics.md` · `parallel.md` · `autopilot.md` · `permissions.md` · `evidence.md` · `progress.md` ·
-`templates.md` · `config.md` · `ticket-sync.md` · `after-pr.md` · `skills.md`
+`templates.md` · `config.md` · `ticket-sync.md` · `after-pr.md` · `skills.md` · `feedback.md`
 
 Each chunk gets a model tier — strong, standard or light — chosen at Split and shown in
 the plan you approve. A cheaper tier never lowers the check. For a session you can instead set
@@ -101,6 +102,12 @@ anything and never replaces the human reviewers on the pull request. Rules in `s
 With one yes per run, UPSCALE keeps the ticket up to date as the work moves: one progress
 comment it edits in place, status moves you agreed, and the PR link. Nothing else on the ticket
 changes without asking. Set it with `/upscale-config ticket_sync on|off`; see `ticket-sync.md`.
+
+## Feedback on UPSCALE
+
+When UPSCALE itself gets in the way, the agent notes it and, once per run, offers a short draft
+with nothing from your work in it. After your yes it files it as an issue in this repo, under your
+own GitHub account; `/upscale-feedback` works at any time, and `defaults.feedback: off` stops the offer.
 
 ## Use it with Cursor or Codex
 

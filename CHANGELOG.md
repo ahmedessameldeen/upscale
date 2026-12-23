@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0
+
+### Added
+
+- **Feedback on UPSCALE itself.** While working, the agent notes where UPSCALE got in the way: an unclear rule, a step that added nothing, a failed command or missing tool. Once per run, after the PR opens or when the run stops, it offers a short draft with nothing from the person's work in it. After a yes, it files a GitHub issue in UPSCALE's own repo, or comments on an open one about the same problem. No `gh`: it gives the text to post. `/upscale-feedback` works at any time. New setting `defaults.feedback: ask | off`. Rules in `references/feedback.md`.
+
 ## 2.1.1
 
 ### Fixed

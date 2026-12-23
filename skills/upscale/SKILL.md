@@ -142,6 +142,7 @@ must never collapse into another is the person — the gates exist to be opened 
 - Show exact text and get approval each time before shared-tool writes. No force-push, protected
   or base-branch push, or changes to CI, branch rules, or repository settings. Never merge, auto-merge or approve a PR.
 - **Two exceptions, each after the person's own yes:** ticket sync, one progress comment, status moves on the agreed map and the PR link on this ticket only, per run (`references/ticket-sync.md`); and pushing agreed fixes to a PR's own branch, per PR (`references/after-pr.md`). Nothing else.
+- **Feedback on UPSCALE itself**, never on the person's code, is noted while working and offered once per run; it is filed as an issue in UPSCALE's own repo only after a yes (`references/feedback.md`).
 - Read `references/safety.md` and `references/permissions.md` at the applicable stage. Autopilot cannot pre-approve shared-tool writes.
 - **Keep the chat simple.** Full shapes go in the run file; the chat gets a short plain version
   and where the full record is. Everyday words, no UPSCALE jargon, one clear ask. Failures, risks
@@ -237,4 +238,5 @@ Read these on entry to the stage that needs them — not up front. The exception
 | `references/progress.md` | Start of a run, each gate, a chunk change, or `/upscale-status`. |
 | `references/ticket-sync.md` | Once the ticket is known at Understand, to offer ticket sync; and before each ticket update. |
 | `references/after-pr.md` | Once the PR is open, until it is merged or closed; when the person asks how the PR is. |
+| `references/feedback.md` | UPSCALE itself got in the way (note it); after the PR opens or when the run stops (offer it); or for `/upscale-feedback`. |
 | `references/templates.md` | Opening or updating the run file, writing an implementer brief, a decision-log entry, a PR body, or a follow-up ticket. |

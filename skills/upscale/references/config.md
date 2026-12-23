@@ -17,6 +17,7 @@ defaults:
   chat: simple                 # simple | detailed
   code_style: none             # none | ponytail
   ticket_sync: ask             # ask | on | off; see ticket-sync.md
+  feedback: ask                # ask | off; see feedback.md
 skills:                        # optional; joined across levels, not replaced (see below)
   - use: <skill name>
     when: <kind of ticket, label or path>
@@ -38,6 +39,7 @@ Every field is optional. With no config, UPSCALE works as before.
 | `defaults.autopilot` | `on` offers autopilot at the start. The person still agrees the play-back and track. Hard stops stay. |
 | `defaults.chat` | `detailed` shows more of the record in chat. Failures, risks and guesses are always said. |
 | `defaults.ticket_sync` | `ask` (default) offers ticket sync once per run. `on` in the personal file or this session counts as the yes; `on` in a team file is read as `ask`. The answer goes in the run file's `TICKET SYNC` line, not in `CONFIG`. Full rules in `ticket-sync.md`. |
+| `defaults.feedback` | `ask` (default) offers feedback on UPSCALE once per run, if any was noted. `off` never offers it; `/upscale-feedback` still works. Rules in `feedback.md`. |
 | `skills` | Which skill to use for a kind of ticket, and at which step. The code review is part of `code`. Same shape as in the team file. Set at any level. How a skill is matched and used: `skills.md`. |
 
 More agents cost more tokens. Say so when a count goes up. A reviewer is never an agent that wrote

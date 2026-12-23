@@ -43,6 +43,7 @@ defaults:
   chat: simple                 # simple | detailed
   code_style: none             # none | ponytail
   ticket_sync: ask             # read as ask even if set to on here; only the person says yes
+  feedback: ask                # ask | off; see feedback.md
 lessons_file: <path; default docs/upscale-lessons.md>
 run_files: <path; default .upscale/>
 skills:                         # optional; skills to use at a step (skills.md)

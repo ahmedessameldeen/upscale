@@ -4,6 +4,7 @@ Who drives, what happens, and what has to be true before the next stage starts. 
 section for the stage you are entering. Do not read ahead.
 
 Ticket sync, if on, also updates when the work is blocked or goes back a step (`ticket-sync.md`).
+When a run stops or is aborted, offer feedback on UPSCALE if any was noted (`feedback.md`).
 
 ## Tracks
 
@@ -425,7 +426,8 @@ The revert threshold is not the failure condition agreed at Pick. The failure co
 > named when needed. File a follow-up with an owner and trigger when a metric exists.
 
 Ticket sync, if on: update the ticket when the PR is opened, and again when a look sees it
-merged (`ticket-sync.md`).
+merged (`ticket-sync.md`). Once the PR is open, offer feedback on UPSCALE if any was noted
+(`feedback.md`).
 
 ### Looking after the PR — the last part of Launch
 

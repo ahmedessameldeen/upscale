@@ -18,7 +18,7 @@ not survive the weeks between Launch and the follow-up. The progress board is re
 .upscale/<ticket-id>.md
 
 TRACK       Quick | Standard | Deep · reason · person confirmed
-CONFIG      implementer · reviewer · tiers · code_style · size · autopilot · chat · skills, each
+CONFIG      implementer · reviewer · tiers · code_style · size · autopilot · chat · feedback · skills, each
             set one with where it came from (`config.md`)
 STATE       stage · chunk · waiting for · next · updated
 TICKET SYNC on | off · who said yes, when · status map · comment id · last sync and status seen ·
@@ -53,6 +53,7 @@ PR STATUS   link · last look · checks · comments: fixed, disagreed, asked, op
             needed · conflicts · open | merged | closed and why · push fixes: yes (who, when) |
             ask each time · watched by <tool> | not watched · one per PR (`after-pr.md`)
 COST        track · risk · stage wall time · gate wait · agents/models · rework rounds · reported tokens/credits or “not reported”
+FEEDBACK    one line per gap in UPSCALE itself, with its step · offered: yes | no · sent: issue link | not sent (`feedback.md`)
 ```
 
 Three things fall out of it for free: a run survives a lost session, a second person or agent

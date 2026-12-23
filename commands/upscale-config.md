@@ -1,7 +1,7 @@
 ---
 name: upscale-config
 description: Show or change which model, effort and number of agents write the code and review it, for this session first. Also turns ticket sync on or off and sets which skill to use for a kind of ticket. Optionally save them as a personal default.
-argument-hint: "[implementer|reviewer <model> <effort> x<count>] [ticket_sync on|off] [code_style none|ponytail] [skill <name> for <kind of ticket> [at <step>] | skill <name> off] [save] [reset]"
+argument-hint: "[implementer|reviewer <model> <effort> x<count>] [ticket_sync on|off] [feedback ask|off] [code_style none|ponytail] [skill <name> for <kind of ticket> [at <step>] | skill <name> off] [save] [reset]"
 ---
 
 # /upscale-config
@@ -22,6 +22,7 @@ orchestrator is this session and is not changed here. Everything shown to the pe
    `/upscale-config implementer small-model medium x2, reviewer big-model high x1`
    `/upscale-config code_style ponytail`
    `/upscale-config ticket_sync on` (or `off`)
+   `/upscale-config feedback off` (or `ask`)
    `/upscale-config skill <name> for <kind of ticket> [at <step>]` (step: `all`, `understand`,
    `pick`, `split`, `code`, `accept` or `launch`; none: `all`)
    `/upscale-config skill <name> off`
@@ -47,6 +48,8 @@ orchestrator is this session and is not changed here. Everything shown to the pe
 - `ticket_sync on` from the person here counts as the yes for this run, or for this session if no
   run is open. Still show the plan of moves once per run. `off` stops syncing at once. Write the
   answer to the run file's `TICKET SYNC` line. Full rules in `references/ticket-sync.md`.
+- `feedback off` stops the offer of feedback on UPSCALE; `/upscale-feedback` still works
+  (`references/feedback.md`).
 - A skill set here follows `references/skills.md`: how it is matched, named to the person, and
   what happens if it is not installed.
 - Changing the team file is a normal repo change. Do it only when the person asks for it
