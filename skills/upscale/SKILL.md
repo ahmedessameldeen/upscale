@@ -27,7 +27,10 @@ Three things hold the whole flow up:
 
 1. Work out which stage you are in. If work has just arrived, you are at **Understand** — you
    are not allowed to skip to Split because the fix looks obvious.
-2. Read that stage's section in `references/stages.md` **on entry**, not up front.
+2. Read that stage's section in `references/stages.md` **on entry**, not up front. Then look
+   for skills that fit this stage's work. A new one needs the person's yes before you use it. One
+   marked "no" in the run file's `SKILLS` is never used, even if it fits
+   (`references/skills.md`).
 3. Do the stage. State its gate. **Stop and wait** for the person to open it.
 4. Write what the stage produced into the run file (`references/templates.md`).
 5. Only then start the next stage.
@@ -46,8 +49,9 @@ the track. Nothing given: ask what the work is. If another UPSCALE command loade
 1. Read `references/stages.md` (Tracks and Understand only), `progress.md`, `chat.md`,
    `config.md` and `templates.md`.
 2. Merge the settings (`config.md`).
-3. If a run file exists for this ticket, resume it. Otherwise create it: `STATE` "Understand ·
-   in progress", `TRACK` "not confirmed yet".
+3. If a run file exists for this ticket, resume it, and load its agreed skill again
+   (`references/skills.md`). Otherwise create it: `STATE` "Understand · in progress", `TRACK`
+   "not confirmed yet".
 4. Show the start guide, the settings table once (not a gate) and the first board.
 5. Propose the track: a given one with a one-line reason; otherwise start from `defaults.size`,
    raised if risk needs it. With `defaults.autopilot` on, offer autopilot at the same time. The
@@ -111,7 +115,7 @@ session, as `/upscale-config` does (`references/config.md`).
 
 | Stage | Gate — what must be true before the next stage starts |
 |---|---|
-| **Understand** | The agent played the ticket back in its own words and the person agreed it. The problem statement carries a baseline number — or a reasoned "none available". |
+| **Understand** | The agent played the ticket back in its own words and the person agreed it, and answered each skill question. The problem statement carries a baseline number — or a reasoned "none available". |
 | **Pick** | One approach chosen and the target metric agreed. The rejected options are recorded too. |
 | **Split** | The plan is approved and the permissions are cleared. |
 | **Code** | Every chunk green against its own criteria, every wave joined and its gate green, then the full suite. Then an independent code review, every track: no must-fix open, and the person saw the result and has read the diff. See Code review in `stages.md`. |
@@ -157,7 +161,9 @@ only where two correct changes meet. See `references/parallel.md`.
 
 **Gates are hard.** State the gate and wait for it. No starting the next bit while it is
 discussed. A gate you skipped is rework you have not paid for yet. On autopilot the gate still
-has to be opened and logged — it is answered sooner, not waived.
+has to be opened and logged — it is answered sooner, not waived. With a skill agreed, each gate
+shows its rules line and waits while a rule of that step or an earlier one is open
+(`references/skills.md`).
 
 **Context parity.** Every agent gets the same material the orchestrator has — ticket text,
 defect detail, design spec, decisions already made — *pasted into the brief, not linked*. An

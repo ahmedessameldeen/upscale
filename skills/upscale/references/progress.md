@@ -8,7 +8,7 @@ left. Show this board. Do not tell it in prose.
 ```
 UPSCALE · TICKET-123 · Standard
 Agents: implementer small-model/medium up to 2 · reviewer big-model/high x1
-Skills: design-system-component (Code)
+Skills: design-system-component · loaded · 6 of 8 rules done
 Ticket: synced 14:20
 
 [x] 1. Understand   ticket understood, you approved
@@ -34,8 +34,9 @@ Leave the Evaluate line out when there is no number to check.
 The `Agents:` line comes from the run file's `CONFIG` line (`config.md`). Leave it out when
 nothing is set.
 
-The `Skills:` line shows only when a skill is in use: each name with the step it leads, from the
-run file's `SKILLS` line (`skills.md`). A review skill is already named under Code review.
+The `Skills:` line shows only when a skill matched and was not declined, from the run file's
+`SKILLS` line: `<name> · waiting for your answer`, `· agreed, not loaded`, or `· loaded · <n> of <m> rules done`. Never a
+bare name (`skills.md`). A review skill is already named under Code review.
 
 The `Ticket:` line shows only when ticket sync is on: `Ticket: synced <time>`, or
 `Ticket: not synced, <reason>` (`ticket-sync.md`). Never show "synced" for an update that failed.

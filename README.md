@@ -130,8 +130,8 @@ profile when present and asks only for details needed by the current stage when 
   merges. With your yes, it pushes agreed fixes to that PR's branch. See `after-pr.md`.
 - PR descriptions show the result: a before/after table of what was really checked, and
   screenshots side by side for UI changes. See `evidence.md`.
-- Your team's own skills are used at the step they fit, inside UPSCALE's approvals and safety
-  rules. Say "use <skill>" or "don't use <skill>" at any time, or set one for a kind of ticket
+- Your team's own skills are used at the steps they fit, once you agree, inside UPSCALE's
+  approvals and safety rules. Say "use <skill>" or "don't use <skill>" at any time, or set one for a kind of ticket
   with `/upscale-config skill <name> for <kind of ticket>`. See `skills.md`.
 
 ## What's new in 2.0

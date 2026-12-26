@@ -50,8 +50,8 @@ orchestrator is this session and is not changed here. Everything shown to the pe
   answer to the run file's `TICKET SYNC` line. Full rules in `references/ticket-sync.md`.
 - `feedback off` stops the offer of feedback on UPSCALE; `/upscale-feedback` still works
   (`references/feedback.md`).
-- A skill set here follows `references/skills.md`: how it is matched, named to the person, and
-  what happens if it is not installed.
+- A skill set here follows `references/skills.md`: how it is matched, said to the person (not
+  asked, since the person set it), loaded, and what happens if it is not installed.
 - Changing the team file is a normal repo change. Do it only when the person asks for it
   explicitly, and show the exact change first.
 - Never touch the settings of any other tool.

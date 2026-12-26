@@ -30,8 +30,9 @@ KIND        fix | feature | replacement | refactor
 BASELINE    metric / query / value / date / version — or "none, watching <x>"
 EVIDENCE    primary records · proof planned by kind of change · before/after captures · private
             data checked (`evidence.md`)
-SKILLS      skill · step it leads · from person | personal file | team file | tool | repo · rules
-            not followed and why (`skills.md`)
+SKILLS      skill · steps · from person | personal file | team file | tool | repo · agreed: who,
+            when | no | waiting · loaded | not yet · its rules by step, each open | done |
+            waiting | skipped | not needed, with the reason (`skills.md`)
 SCOPE       affected users · versions · start date
 RISK        Low | Medium | High · factor reasons
 TARGET      target · check-when · failure condition · regret condition
@@ -145,6 +146,7 @@ PROBLEM      one line · baseline number or "none — quick fix"
 UNDERSTOOD   play-back agreed · open questions, if any
 READINESS    verdict · result
 RISK         Low · reasons
+SKILL        only when one matched: its question (`skills.md`)
 APPROACH     one line · why
 FILES        expected paths
 CHECK        human script · automated gate
@@ -195,8 +197,9 @@ thing. Do not commit. Do not push.
 <only when `code_style` is ponytail: see Ponytail in `config.md`>
 
 ### Skill
-<only when a skill leads this step: its name if this agent can load it, otherwise the rules
- this piece needs, quoted (`skills.md`)>
+<always there, also for reviewers and fix rounds: the skill, how to load it if this agent can,
+ and the rules this piece needs, quoted. No skill: "none". A line that says to start no other
+ workflow excepts this skill (`skills.md`)>
 
 ### In a wave — add these two sections
 <Only when this chunk is dispatched alongside others.>
@@ -231,6 +234,7 @@ CHUNK       N — name
 DIFF        read · files touched
 GATE RUN    the command, run first-hand · the real numbers
 CRITERIA    each one → met | not met
+SKILL       only with a skill: this piece's rules → done | open
 FINDINGS    claim + evidence → fixed | defended (and dropped) | contested (round 1 of 2)
 VERDICT     green → next chunk · red → round 2 · red twice → back to Split
 ```
@@ -240,11 +244,12 @@ VERDICT     green → next chunk · red → round 2 · red twice → back to Spl
 ## Code review — end of Code
 
 Rules in `stages.md` (Code review). Give each reviewer only the ticket, acceptance criteria, TRACE
-table, diff, and test evidence. Never the plan reasoning.
+table, diff, test evidence, and the Skill section. Never the plan reasoning.
 
 ```text
 CODE REVIEW
 REVIEWERS   model/effort · skill used, or "built-in checklist" · focus: bugs and criteria | quality
+            · with a skill: its checklist given, quoted | by path
 1. MUST FIX | SHOULD FIX | MINOR — path:line — what goes wrong, in which case
    fix: <smallest fix> · proven | suspected → fixed | declined: <reason> | listed | dropped: <reason>
 ROUNDS      n of 2 · suite after fixes: <command · real numbers>
@@ -278,6 +283,7 @@ to understand it, test it and decide. What proof to use, and how to get it, is i
 - Side findings and other bugs are not in the PR at all. They stay in the run file and get their
   own ticket (Launch in `stages.md`).
 - **Result** is always there: one row per case that was really checked, never an untested one.
+- With a skill agreed, its PR and docs rules are checked against this text first (`skills.md`).
 - Last pass, before showing it: read it as a reviewer with one minute. Cut every line that does
   not help them understand, test or decide. Count the words.
 - The person approves the exact text and pictures before the PR is opened or edited. When a fix

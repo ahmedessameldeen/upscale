@@ -36,7 +36,7 @@ Every field is optional. With no config, UPSCALE works as before.
 | `reviewer.count` | Reviewers, 1 to 3. Not set: 1, or 2 for Medium/High risk or Deep. Never fewer than risk asks for. Each works alone. The orchestrator merges the findings and drops duplicates. |
 | `via` | `subagent` is a helper started by this session. Anything else names an installed tool. |
 | `defaults.size` | The track proposed at the start. The person still confirms it. |
-| `defaults.autopilot` | `on` offers autopilot at the start. The person still agrees the play-back and track. Hard stops stay. |
+| `defaults.autopilot` | `on` offers autopilot at the start. The person still agrees the play-back and track, and answers each skill question. Hard stops stay. |
 | `defaults.chat` | `detailed` shows more of the record in chat. Failures, risks and guesses are always said. |
 | `defaults.ticket_sync` | `ask` (default) offers ticket sync once per run. `on` in the personal file or this session counts as the yes; `on` in a team file is read as `ask`. The answer goes in the run file's `TICKET SYNC` line, not in `CONFIG`. Full rules in `ticket-sync.md`. |
 | `defaults.feedback` | `ask` (default) offers feedback on UPSCALE once per run, if any was noted. `off` never offers it; `/upscale-feedback` still works. Rules in `feedback.md`. |
@@ -138,8 +138,8 @@ skills:
 
 small-model builds, up to 2 chunks at once. big-model does the code review on every run: one
 reviewer, two at Medium/High risk or Deep. Tiers are left out: one implementer model is set.
-design-system-component is proposed for design system tickets. release-notes stays off for this
-person, even if the team file lists it.
+design-system-component is used for design system tickets: set by the person, so it is said at
+Understand, not asked. release-notes stays off for this person, even if the team file lists it.
 
 ## Ponytail (optional)
 

@@ -35,6 +35,7 @@ PROBLEM      one line · baseline number or "none — quick fix"
 UNDERSTOOD   play-back agreed · open questions, if any
 READINESS    verdict · result of the check
 RISK         Low · reasons
+SKILL        only when one matched: its question (`skills.md`)
 APPROACH     one line · why
 FILES        expected paths
 CHECK        human script · automated gate
@@ -97,8 +98,8 @@ On Quick, the play-back is short (WHAT and DONE WHEN at least) and sits in the c
 - Score risk with `risk.md` and give the reasons. Confirm it again at Pick.
 - Read the primary record, not a summary — the ticket *and its comments*, the defect and its
   occurrences, the PR and its inline comments, the design and its tokens.
-- After reading the ticket, match the skills that fit it and propose them with the play-back,
-  one line each (`skills.md`).
+- After reading the ticket, match the skills that fit it. Ask each match as its own question;
+  once agreed, load it and list its rules (`skills.md`).
 - For a bug, plan the "before" proof now, while it can still be reproduced (`evidence.md`).
 - Once the ticket is known and the person can write to it, offer ticket sync once (`ticket-sync.md`).
 - **Get the number.** How many people hit this, how often, since when, on what versions.
@@ -131,9 +132,12 @@ Neither applies                → say what you will watch, and what would make 
 system's behaviour, or is not worth the cost.
 
 > **GATE — Understand**
-> The track is confirmed, the person agreed the play-back, readiness is READY or accepted READY
-> WITH QUESTIONS, and the problem statement is agreed with a baseline number — or a reasoned
-> "none available".
+> The track is confirmed, the person agreed the play-back, each skill question is answered,
+> readiness is READY or accepted READY WITH QUESTIONS, and the problem statement is agreed with a
+> baseline number — or a reasoned "none available".
+
+Answering some points does not agree the others. Before the gate, say what is still open (the
+play-back, the size, a skill) and ask for it. One "yes" to the rest is enough.
 
 Record the baseline in the shape given in `metrics.md` before stating this gate.
 Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
@@ -144,6 +148,10 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
 **Driven by:** person + orchestrator
 
+- **Skills first.** Before any work here, compare the skills on offer with `SKILLS` in the run
+  file, for choosing an approach. A new match: ask the person and wait; do not use it before their
+  yes. One marked "no" there: never use it, even if it fits. An agreed one: load it, and put its
+  rules line in the gate message (`skills.md`).
 - Confirm the risk level and track. Raise the track if needed, state why, and re-gate.
 - Two or three real approaches — not one plus two strawmen. If there is genuinely one sensible
   way, say so.
@@ -182,6 +190,10 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
 **Driven by:** orchestrator
 
+- **Skills first.** Before any work here, compare the skills on offer with `SKILLS` in the run
+  file, for planning. A new match: ask the person and wait; do not use it before their yes. One
+  marked "no" there: never use it, even if it fits. An agreed one: load it, and put its rules line
+  in the gate message (`skills.md`).
 - Before naming or creating a branch, read the target branch rules without changing them:
   `gh api repos/{owner}/{repo}/rules/branches/<base-branch>`; if permitted, also
   `gh api repos/{owner}/{repo}/branches/<base-branch>/protection`. `{owner}` and `{repo}` are
@@ -200,7 +212,7 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
   ticket, or note. **Default is file a ticket**, so the change stays reviewable.
 - Simplicity pass: fewer files? any abstraction used once? would the boring version work?
 - Chunk it — three files or fewer each, its own gate command, written acceptance criteria,
-  **riskiest chunk first**.
+  **riskiest chunk first**. An agreed skill's build stages become the chunks (`skills.md`).
 - Choose the model for each chunk and show it in the plan: the implementer model set in
   `config.md`, or else a tier from "Which model does which work" in `parallel.md`. If
   `code_style` is ponytail, ask the "already exists?" question per chunk (`config.md`, Ponytail).
@@ -242,10 +254,14 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
 **Driven by:** implementer, chunk by chunk
 
+- **Skills first.** Before any work here, compare the skills on offer with `SKILLS` in the run
+  file, for coding, testing and code review. A new match: ask the person and wait; do not use it
+  before their yes. One marked "no" there: never use it, even if it fits. An agreed one: load it,
+  and put its rules line in the gate message (`skills.md`).
 - First create the work branch from the agreed base, named by the repo's rule (`THIS PR WILL
   NEED`).
 - One chunk per brief, and the brief is self-contained — assume no memory of the repo. Use the
-  brief template in `templates.md`.
+  brief template in `templates.md`. A brief without its Skill section is not sent.
 - **Serial by default; parallel by plan.** Where the graph proved chunks independent, dispatch
   them as a wave — one implementer per chunk, each in its own worktree, each running its own
   gate there. Then join in the graph's order, review each diff against its own criteria, and
@@ -296,9 +312,10 @@ neither the repo's own review bot nor the people who review.
 - **How.** Use an installed code review skill or command if the tool has one; the repo's own
   comes first. Name the one used. None installed: use the checklist below. Never install one.
   With two reviewers, one looks for bugs and missed acceptance criteria, the other for code
-  quality.
-- **Input.** The ticket, acceptance criteria, TRACE table, diff, and test evidence. Never the
-  plan reasoning. Read-only: a reviewer never edits.
+  quality. With a skill agreed, each reviewer also checks against its review checklist.
+- **Input.** The ticket, acceptance criteria, TRACE table, diff, test evidence, and the brief's
+  Skill section with the skill's review checklist. Never the plan reasoning. Read-only: a
+  reviewer never edits.
 - **Built-in checklist.**
   - Is every acceptance criterion met?
   - Did behaviour change that should not have?
@@ -339,6 +356,10 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
 **Driven by:** person, then orchestrator
 
+- **Skills first.** Before any work here, compare the skills on offer with `SKILLS` in the run
+  file, for trying it by hand. A new match: ask the person and wait; do not use it before their
+  yes. One marked "no" there: never use it, even if it fits. An agreed one: load it, and put its
+  rules line in the gate message (`skills.md`).
 - After the person's hands-on check, draft the ticket summary and separate QA test-steps
   comments for review. Follow the shapes in `templates.md`. Post them at Launch after approval.
 - **A human exercises the change in a real environment before it ships.** Not a test suite
@@ -390,6 +411,10 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
 
 **Driven by:** orchestrator
 
+- **Skills first.** Before any work here, compare the skills on offer with `SKILLS` in the run
+  file, for the PR and docs. A new match: ask the person and wait; do not use it before their yes.
+  One marked "no" there: never use it, even if it fits. An agreed one: load it, and put its rules
+  line in the gate message (`skills.md`).
 - Before opening the PR, re-read the same branch rules, protection if permitted, CODEOWNERS,
   required checks, signing, PR template, and branch naming. Say if calls are denied. Update the
   `THIS PR WILL NEED` block and confirm it against the actual diff.
@@ -405,8 +430,9 @@ Ticket sync, if on: update the ticket once this gate opens (`ticket-sync.md`).
   tool writes require separate approval each time under `safety.md`. Its only exceptions are ticket
   sync and pushing agreed fixes to this PR's branch (`after-pr.md`).
 - **Write the PR description that shows the result**: the PR body in `templates.md`, inside the
-  repo's PR template, with the proof from `evidence.md`. The person approves the exact text and
-  pictures. A fix after opening that changes a result updates the description too, with the
+  repo's PR template, with the proof from `evidence.md`. Check an agreed skill's PR and docs rules
+  against it before showing it. The person approves the exact text and pictures.
+  A fix after opening that changes a result updates the description too, with the
   same approval (`after-pr.md`).
 - Link back: the PR onto the ticket, and every adjacent finding marked TICKET during Split
   gets filed now.

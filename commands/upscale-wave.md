@@ -42,7 +42,7 @@ For each chunk in the wave:
 
 1. Create its own worktree: `git worktree add ../wt-<run>-<chunk> -b <run>/<chunk>`
 2. Write its brief with `/upscale-brief` — self-contained, source material pasted in, standing
-   authorisation included. Add two things the serial brief does not need:
+   authorisation and its Skill section included. Add two things the serial brief does not need:
    - the slice of the run file that matters: chosen approach, target, decisions from earlier
      waves
    - **one line per sibling chunk** saying what it is doing, and an instruction not to touch

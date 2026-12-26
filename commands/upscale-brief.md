@@ -36,6 +36,8 @@ Load the `upscale` skill and read `references/templates.md` for the brief shape.
    work"). If `code_style` is ponytail, add the brief's code-style section.
 5. State plainly: **do not commit, do not push.**
 6. Give the exact gate command that must pass.
+7. Fill the Skill section: the agreed skill, how to load it, and its rules for this piece,
+   quoted, or "none" (`references/skills.md`). A brief without it is not sent.
 
 ## After the brief comes back
 

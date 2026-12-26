@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.3.0
+
+### Fixed
+
+- **A matched skill is really used.** At Understand it is its own numbered question: which skill, why, which steps (all by default), what it adds. Silence is not a yes; the Understand gate waits for an answer. A skill the person set is said, not asked.
+- **Answering some points does not agree the others.** Before the Understand gate, the agent says what is still open (play-back, size, skill) and asks for it.
+- **Every step looks for skills that fit its own work**, not only Understand. A new match is asked once, before that step starts.
+- Once agreed, the skill is loaded the tool's way, and again after a resume or a compacted conversation. Reading its text is not loading.
+- Its rules for the ticket go in the run file, by step, each open, done, skipped or not needed. Skipping a whole step or deliverable of the skill needs the person's yes.
+- Every brief has a Skill section, or "none". Reviewers also get the skill's review checklist.
+- Every gate shows the skill's rules line and waits for its open rules. At Launch its PR and docs rules are checked against the PR text. The board shows whether the skill is waiting, agreed or loaded, and how many rules are done.
+- Autopilot asks the skill question before it opens gates, and never agrees or skips a skill itself.
+
 ## 2.2.0
 
 ### Added

@@ -24,8 +24,8 @@ every finding still gets argued.
 2. Before starting, check the work against the good-fit / poor-fit table. If it is a poor fit,
    say so and recommend `/upscale` instead. Do not start a run you expect to abort.
 3. Run **Understand → Pick → Split → Code**, opening each gate yourself — after the
-   person has agreed the play-back and confirmed the track (`references/autopilot.md`, "About
-   the gates").
+   person has agreed the play-back, confirmed the track and answered each skill question
+   (`references/autopilot.md`, "About the gates").
 4. Write a decision-log entry for **every** gate you open, into the run file
    (`references/templates.md`). A gate opened without an entry was skipped, not automated —
    and a log that lives only in this conversation cannot be reviewed after it ends.

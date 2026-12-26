@@ -20,7 +20,9 @@ For Evaluate, use `/upscale-check`.
 1. Load the `upscale` skill and read **only** that stage's section in `references/stages.md`.
 2. **Look for the run file first.** If this work has one, read it — the baseline, target,
    rejected options and chunk list are already recorded and do not need re-deriving. If it does
-   not exist, open one now with whatever is known, and say which fields are missing.
+   not exist, open one now with whatever is known, and say which fields are missing. Load its
+   agreed skill again, and look for others that fit this stage. A new one needs the person's yes
+   before you use it (`references/skills.md`).
 3. Confirm in one line what the previous gate established. If the previous gate was never
    opened, say so — entering mid-flow without it is how a run ends up with no baseline and
    no target.

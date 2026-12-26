@@ -36,8 +36,10 @@ No baseline number and the change alters behaviour · the evidence contradicts t
 abort condition fires — already fixed, not worth the cost, belongs to another system.
 
 **About the gates**
-Wait for the person to agree the play-back of the ticket and to confirm the track; autopilot
-opens the rest. Stop on any readiness verdict other than READY, a
+Wait for the person to agree the play-back of the ticket, confirm the track and answer each
+skill question; autopilot opens the rest. It never agrees a skill or skips a skill step itself.
+A new skill match at a later stage stops it for that one question.
+Stop on any readiness verdict other than READY, a
 Medium or High risk score, or a raised track. State the reason and your recommendation.
 
 **About the approach**
